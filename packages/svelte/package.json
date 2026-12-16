@@ -1,0 +1,42 @@
+{
+  "name": "sway-icons-svelte",
+  "description": "Sway Icons as Svelte components (Svelte 4 and 5). Animated line icons with adjustable stroke, colour and roundness.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Sway Icons contributors",
+  "homepage": "https://sway.kognare.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuparvaCode/sway.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": "https://github.com/SuparvaCode/sway/issues",
+  "type": "module",
+  "sideEffects": false,
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "sway-icons": "^0.1.0"
+  },
+  "peerDependencies": {
+    "svelte": ">=4"
+  },
+  "keywords": [
+    "icons",
+    "svelte",
+    "svg",
+    "animated",
+    "sway-icons"
+  ]
+}

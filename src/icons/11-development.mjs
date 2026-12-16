@@ -1,0 +1,29 @@
+import { P, R, C, L, Z, D, K, i, flipX, diamond } from './_h.mjs';
+export const category = 'Development';
+const braceL = 'M8.25 4.25H7.5a2 2 0 0 0-2 2V9.5a2.5 2.5 0 0 1-2.25 2.5A2.5 2.5 0 0 1 5.5 14.5v3.25a2 2 0 0 0 2 2h.75';
+const branch = [C(6.75, 5.75, 2), C(6.75, 18.25, 2), C(17.25, 7.75, 2, 'n acc'), L('6.75 7.75, 6.75 16.25'), P('M17.25 9.75c0 3.5-2.5 4.5-6 4.75-2.1.15-3.6.9-4.5 1.75', 'br pl')];
+export default [
+  i('code', 'brackets developer source', [L('8.5 7.5, 4 12, 8.5 16.5', 'a', .5), L('15.5 7.5, 20 12, 15.5 16.5', 'b', .5), L('13.25 5.75, 10.75 18.25', 'c acc')], [['.a', 'transform:translateX(-1.25px)'], ['.b', 'transform:translateX(1.25px)'], ['.c', 'transform:rotate(14deg)']]),
+  i('code-square', 'embed snippet block', [R(3.75, 3.75, 16.5, 16.5, 3), L('10 9.25, 7.25 12, 10 14.75', 'a acc', .4), L('14 9.25, 16.75 12, 14 14.75', 'b acc', .4)], [['.a', 'nudgel'], ['.b', 'nudge']]),
+  i('terminal', 'console shell command cli', [R(3.25, 4.5, 17.5, 15, 3), L('7.5 9.5, 10.25 12, 7.5 14.5', 'a', .4), L('12.75 15, 16.75 15', 'c acc')], [['.a', 'nudge'], ['.c', 'cursor inf']]),
+  i('braces', 'curly json object code', [P(braceL, 'a'), flipX([P(braceL, 'b acc')])], [['.a', 'nudgel'], ['.b', 'nudgel']]),
+  i('brackets', 'square array list code', [L('8.5 4.25, 5 4.25, 5 19.75, 8.5 19.75', 'a', 1), L('15.5 4.25, 19 4.25, 19 19.75, 15.5 19.75', 'b acc', 1)], [['.a', 'nudgel'], ['.b', 'nudge']]),
+  i('bug', 'debug error issue insect', [K('a', [R(7.5, 8, 9, 12.5, 4.5), P('M9.25 8.25a2.75 2.75 0 0 1 5.5 0'), L('12 11.25, 12 20.25', 'acc'), K('legs', [L('7.5 12.75, 4 12.75'), L('16.5 12.75, 20 12.75'), L('7.75 16.75, 4.5 18.75'), L('16.25 16.75, 19.5 18.75'), L('8 9.75, 5 7.75'), L('16 9.75, 19 7.75')])])], [['.a', 'shake'], ['.legs', 'jelly']]),
+  i('git-branch', 'fork version branch', branch, [['.br', 'draw'], ['.n', 'pop']], { '.n': '17.25 7.75' }),
+  i('git-commit', 'save version point', [C(12, 12, 3.5, 'c acc'), L('3 12, 8.5 12', 'l'), L('15.5 12, 21 12', 'r')], [['.c', 'pop'], ['.l', 'nudgel'], ['.r', 'nudge']]),
+  i('git-merge', 'combine join branches', [C(6.5, 5.5, 2), C(6.5, 18.5, 2), C(17.5, 12, 2, 'n acc'), L('6.5 7.5, 6.5 16.5'), P('M6.5 7.5c0 2.5 2 4.5 4.5 4.5h4.5', 'm pl')], [['.m', 'draw'], ['.n', 'pop .2']], { '.n': '17.5 12' }),
+  i('git-pull-request', 'pr review merge request', [C(6, 5.75, 2), C(6, 18.25, 2), C(18, 18.25, 2, 'n acc'), L('6 7.75, 6 16.25'), L('18 16.25, 18 5.75, 11.75 5.75', '', 2.5), L('14 3.5, 11.75 5.75, 14 8', 'h', .4)], [['.h', 'nudgel'], ['.n', 'pop']], { '.n': '18 18.25' }),
+  i('git-fork', 'fork copy repository', [C(6.5, 5.5, 2, 'n1'), C(17.5, 5.5, 2, 'n2'), C(12, 18.5, 2, 'n3 acc'), P('M6.5 7.5v1a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3v-1'), L('12 11.5, 12 16.5')], [['.n3', 'pop'], ['.n1', 'pop .08'], ['.n2', 'pop .16']], { '.n1': '6.5 5.5', '.n2': '17.5 5.5', '.n3': '12 18.5' }),
+  i('package', 'box module dependency npm', [K('a', [Z('12 3.25, 20 7.5, 20 16.5, 12 20.75, 4 16.5, 4 7.5', '', 1), L('4.25 7.6, 12 11.75, 19.75 7.6', '', .5), L('12 11.75, 12 20.5'), L('8 5.4, 16 9.6', 'acc')])], [['.a', 'hop']], { '.a': '12 20.75' }),
+  i('puzzle', 'plugin extension piece addon', [P('M10 4.5H6a1.5 1.5 0 0 0-1.5 1.5v4h1a2 2 0 0 1 0 4h-1v4A1.5 1.5 0 0 0 6 19.5h4v-1a2 2 0 0 1 4 0v1h4a1.5 1.5 0 0 0 1.5-1.5v-4h-1a2 2 0 0 1 0-4h1V6A1.5 1.5 0 0 0 18 4.5h-4v1a2 2 0 0 1-4 0z', 'a')], [['.a', 'wiggle']]),
+  i('variable', 'x parameter value', [P('M7.5 4.5c-2 2-3 4.5-3 7.5s1 5.5 3 7.5', 'l'), P('M16.5 4.5c2 2 3 4.5 3 7.5s-1 5.5-3 7.5', 'r'), K('x acc', [L('9.5 9, 14.5 15'), L('14.5 9, 9.5 15')])], [['.x', 'turn'], ['.l', 'nudgel'], ['.r', 'nudge']]),
+  i('function', 'fx formula math method', [K('a', [P('M16 4.25h-1.75a3 3 0 0 0-3 3v9.5a3 3 0 0 1-3 3H6.5'), L('8.25 10.75, 15 10.75', 'acc')])], [['.a', 'tilt']]),
+  i('command', 'cmd key shortcut mac', [P('M9 9V6.75A2.25 2.25 0 1 0 6.75 9h10.5A2.25 2.25 0 1 0 15 6.75v10.5A2.25 2.25 0 1 0 17.25 15H6.75A2.25 2.25 0 1 0 9 17.25z', 'a')], [['.a', 'turn']]),
+  i('binary', 'bits code data digital', [L('5.75 5, 7.75 4, 7.75 10', 'b1', .4), R(13.25, 4, 4.5, 6, 2.25, 'b2 acc'), R(6, 14, 4.5, 6, 2.25, 'b3'), L('15.75 15, 17.75 14, 17.75 20', 'b4 acc', .4)], [['.b1', 'flicker'], ['.b2', 'flicker .1'], ['.b3', 'flicker .2'], ['.b4', 'flicker .3']]),
+  i('workflow', 'automation flow pipeline steps', [R(3.75, 3.75, 6.5, 6.5, 1.5, 'a'), R(13.75, 13.75, 6.5, 6.5, 1.5, 'b acc'), L('7 10.25, 7 17, 13.75 17', 'l pl', 2.5)], [['.a', 'pop'], ['.l', 'draw .05'], ['.b', 'pop .3']], { '.a': '7 7', '.b': '17 17' }),
+  i('component', 'design system module part', [diamond(12, 6.5, 3, 'p1'), diamond(17.5, 12, 3, 'p2 acc'), diamond(12, 17.5, 3, 'p3'), diamond(6.5, 12, 3, 'p4')], [['.p1', 'pop'], ['.p2', 'pop .07'], ['.p3', 'pop .14'], ['.p4', 'pop .21']], { '.p1': '12 6.5', '.p2': '17.5 12', '.p3': '12 17.5', '.p4': '6.5 12' }),
+  i('database', 'storage data db sql', [['e', 12, 6, 7.5, 2.75, 't'], P('M4.5 6v12c0 1.52 3.36 2.75 7.5 2.75s7.5-1.23 7.5-2.75V6'), P('M4.5 12c0 1.52 3.36 2.75 7.5 2.75s7.5-1.23 7.5-2.75', 'm acc')], [['.t', 'rise'], ['.m', 'rise .1']]),
+  i('plug', 'provider connect api power', [K('a', [L('9 3.75, 9 7.25'), L('15 3.75, 15 7.25'), P('M6.75 7.25h10.5v3.25a5.25 5.25 0 0 1-10.5 0z')]), L('12 15.75, 12 20.25', 'acc')], [['.a', 'plug']]),
+  i('square-terminal', 'console prompt app shell', [R(3.75, 3.75, 16.5, 16.5, 3), L('7.75 9, 10.5 11.75, 7.75 14.5', 'a acc', .4), L('12.5 15, 16.25 15', 'c')], [['.a', 'nudge'], ['.c', 'cursor inf']]),
+  i('graph-nodes', 'graph network connect relations nodes', [C(6, 17.25, 2.25, 'n1'), C(18, 17.25, 2.25, 'n2'), C(12, 6.75, 2.25, 'n3 acc'), P('M8.25 17.25h7.5'), P('M10.9 8.75 6.9 15.2'), P('M13.1 8.75l4 6.45')], [['.n3', 'pop'], ['.n2', 'pop .1'], ['.n1', 'pop .2']], { '.n1': '6 17.25', '.n2': '18 17.25', '.n3': '12 6.75' }),
+];

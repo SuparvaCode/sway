@@ -1,0 +1,80 @@
+{
+  "name": "sway-icons",
+  "version": "0.1.0",
+  "description": "Animated, open source line icons. Every icon moves on hover, and you can set the stroke, colours and corner roundness. For plain HTML, React, Vue, Svelte and web components.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/sway.cjs",
+  "module": "dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/sway.cjs"
+    },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "import": "./dist/render.mjs"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.mjs"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.mjs"
+    },
+    "./sway.css": "./dist/sway.css",
+    "./sway.js": "./dist/sway.js",
+    "./sprite.svg": "./dist/sprite.svg",
+    "./svg/*": "./dist/svg/*",
+    "./svg-sharp/*": "./dist/svg-sharp/*",
+    "./svg-soft/*": "./dist/svg-soft/*",
+    "./icons.json": "./dist/icons.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/packages.mjs && node scripts/site.mjs",
+    "build:icons": "node scripts/build.mjs",
+    "build:packages": "node scripts/packages.mjs",
+    "build:site": "node scripts/site.mjs",
+    "variant": "node scripts/variant.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "animated",
+    "line-icons",
+    "react",
+    "vue",
+    "svelte",
+    "web-components",
+    "hover",
+    "icon-library"
+  ],
+  "author": "Sway Icons contributors",
+  "homepage": "https://sway.kognare.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuparvaCode/sway.git"
+  },
+  "bugs": "https://github.com/SuparvaCode/sway/issues",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/sway.js",
+  "jsdelivr": "./dist/sway.js",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

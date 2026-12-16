@@ -1,0 +1,1 @@
+export default {"n":"function-square","s":[["r",3.5,3.5,17,17,3,"f"],["g",null,[["p","M13.5 7.25h-.5a2 2 0 0 0-2 2v8M8.75 11.25h5",null],["l","14 13, 17 17",1,null],["l","17 13, 14 17",1,null]],"a acc"]]};

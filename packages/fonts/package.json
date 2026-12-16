@@ -1,0 +1,40 @@
+{
+  "name": "sway-fonts",
+  "description": "Four original open typefaces: Kiln Sans, Plumb Grotesk, Vellum Serif and Margin Hand, as WOFF2 and TTF with ready CSS.",
+  "version": "0.1.0",
+  "license": "OFL-1.1",
+  "author": "Sway contributors",
+  "homepage": "https://sway.kognare.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuparvaCode/sway.git",
+    "directory": "packages/fonts"
+  },
+  "style": "./fonts.css",
+  "exports": {
+    ".": "./fonts.css",
+    "./fonts.css": "./fonts.css",
+    "./kiln-sans.css": "./kiln-sans.css",
+    "./plumb-grotesk.css": "./plumb-grotesk.css",
+    "./vellum-serif.css": "./vellum-serif.css",
+    "./margin-hand.css": "./margin-hand.css",
+    "./woff2/*": "./woff2/*",
+    "./ttf/*": "./ttf/*"
+  },
+  "files": [
+    "*.css",
+    "woff2",
+    "ttf",
+    "OFL.txt",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "fonts",
+    "typeface",
+    "woff2",
+    "open-font-license"
+  ]
+}

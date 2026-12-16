@@ -1,0 +1,8 @@
+/* Sway fonts v0.1.0. SIL Open Font License 1.1 (see OFL.txt). */
+@font-face { font-family: "Kiln Sans"; src: url("woff2/KilnSans-Regular.woff2") format("woff2"), url("ttf/KilnSans-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kiln Sans"; src: url("woff2/KilnSans-Bold.woff2") format("woff2"), url("ttf/KilnSans-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plumb Grotesk"; src: url("woff2/PlumbGrotesk-Regular.woff2") format("woff2"), url("ttf/PlumbGrotesk-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plumb Grotesk"; src: url("woff2/PlumbGrotesk-Bold.woff2") format("woff2"), url("ttf/PlumbGrotesk-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Vellum Serif"; src: url("woff2/VellumSerif-Regular.woff2") format("woff2"), url("ttf/VellumSerif-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Vellum Serif"; src: url("woff2/VellumSerif-Bold.woff2") format("woff2"), url("ttf/VellumSerif-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Margin Hand"; src: url("woff2/MarginHand-Regular.woff2") format("woff2"), url("ttf/MarginHand-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }

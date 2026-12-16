@@ -1,0 +1,1 @@
+export default {"n":"utensils","s":[["g",null,[["l","6.5 3, 6.5 21",1,null],["p","M4 3v5a2.5 2.5 0 0 0 5 0V3",null]],"fk"],["g",null,[["p","M17.5 21V3c-2 1-3.25 3.25-3.25 6.5V13h3.25",null]],"kn acc"]]};

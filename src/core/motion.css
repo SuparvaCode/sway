@@ -1,0 +1,91 @@
+/* Sway icons: hover and focus motion. MIT licence.
+   Use: link this file, inline an icon's SVG, then put .sway-hover on the button or link around it
+   (or .sway-self on the SVG itself). Add .sway-run to play a motion once from script.
+   Settings (any CSS scope): --sway-size, --sway-stroke, --sway-accent, --sway-fill, --sway-speed. */
+:root {
+  --sway-ease: cubic-bezier(.33, 1, .68, 1);
+  --sway-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+.sway { width: var(--sway-size, 1.5em); height: var(--sway-size, 1.5em); stroke-width: var(--sway-stroke, 1.6); overflow: visible; flex: none; vertical-align: middle; }
+.sway * { transform-box: view-box; transform-origin: 12px 12px; transition: transform calc(.45s * var(--sway-speed, 1)) var(--sway-spring), opacity .3s ease, color .2s ease, stroke-dasharray calc(.45s * var(--sway-speed, 1)) var(--sway-ease); }
+.sway .sw-acc { color: var(--sway-accent, currentColor); }
+.sway .sway-dot.sw-acc { fill: var(--sway-accent, currentColor); }
+.sway .sw-f { fill: var(--sway-fill, none); }
+.sway [transform] { transform-origin: 0 0; transition: none; }
+@keyframes sway-turn { to { transform: rotate(90deg); } }
+@keyframes sway-turn-36 { to { transform: rotate(36deg); } }
+@keyframes sway-turn-60 { to { transform: rotate(60deg); } }
+@keyframes sway-turn-72 { to { transform: rotate(72deg); } }
+@keyframes sway-turn-120 { to { transform: rotate(120deg); } }
+@keyframes sway-turn-180 { to { transform: rotate(180deg); } }
+@keyframes sway-rock { 0%,100% { transform: rotate(0); } 35% { transform: rotate(-22deg); } 65% { transform: rotate(6deg); } 85% { transform: rotate(-2deg); } }
+@keyframes sway-shine { 0%,100% { transform: scale(1); opacity: 1; } 40% { transform: scale(.72); opacity: .35; } 70% { transform: scale(1.08); opacity: 1; } }
+@keyframes sway-spin { to { transform: rotate(360deg); } }
+@keyframes sway-spin-r { to { transform: rotate(-360deg); } }
+@keyframes sway-pop { 0%,100% { transform: scale(1); } 35% { transform: scale(.8); } 70% { transform: scale(1.12); } }
+@keyframes sway-draw { from { stroke-dasharray: 1 2; stroke-dashoffset: 1; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+@keyframes sway-squish { 0%,100% { transform: scale(1); } 35% { transform: scale(.65, 1); } 70% { transform: scale(1.08, 1); } }
+@keyframes sway-squeeze { 0%,100% { transform: none; } 40% { transform: scale(1, .8); } 70% { transform: scale(1, 1.05); } }
+@keyframes sway-dot { 0%,100% { transform: none; } 30% { transform: translateY(-2.5px); } 60% { transform: translateY(.5px); } }
+@keyframes sway-scan { 0%,100% { transform: none; } 25% { transform: translate(-1.25px, -1px); } 50% { transform: translate(.5px, -1.75px); } 75% { transform: translate(1.25px, -.25px); } }
+@keyframes sway-fly-ur { 0% { transform: none; opacity: 1; } 42% { transform: translate(6px, -6px); opacity: 0; } 43% { transform: translate(-6px, 6px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-fly-up { 0% { transform: none; opacity: 1; } 42% { transform: translateY(-8px); opacity: 0; } 43% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 55% { transform: rotate(9deg); } 80% { transform: rotate(-4deg); } }
+@keyframes sway-scribble { 0%,100% { transform: none; } 20% { transform: translate(-.8px, .8px) rotate(-4deg); } 40% { transform: translate(.8px, -.4px); } 60% { transform: translate(-.4px, .6px) rotate(3deg); } 80% { transform: translate(.5px, -.3px); } }
+@keyframes sway-rewind { 0%,100% { transform: rotate(0); } 45% { transform: rotate(-24deg); } 75% { transform: rotate(5deg); } }
+@keyframes sway-drop { 0%,100% { transform: none; } 40% { transform: translateY(2.5px); } 65% { transform: translateY(-.6px); } }
+@keyframes sway-rise { 0%,100% { transform: none; } 40% { transform: translateY(-2.5px); } 65% { transform: translateY(.6px); } }
+@keyframes sway-apart-a { 0%,100% { transform: none; } 40% { transform: translate(1.4px, -1.4px); } 70% { transform: translate(-.3px, .3px); } }
+@keyframes sway-apart-b { 0%,100% { transform: none; } 40% { transform: translate(-1.4px, 1.4px); } 70% { transform: translate(.3px, -.3px); } }
+@keyframes sway-blink { 0%,100% { transform: scaleY(1); } 45%,55% { transform: scaleY(.15); } }
+@keyframes sway-look { 0%,100% { transform: none; } 30% { transform: translateX(-1.6px); } 65% { transform: translateX(1.6px); } }
+@keyframes sway-bars { 0%,100% { transform: scaleY(1); } 40% { transform: scaleY(.65); } 70% { transform: scaleY(1.08); } }
+@keyframes sway-stop { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(45deg) scale(.8); } 100% { transform: rotate(90deg) scale(1); } }
+@keyframes sway-nod { 0%,100% { transform: none; } 35% { transform: translateY(-1.6px); } 65% { transform: translateY(.5px); } }
+@keyframes sway-nudge { 0%,100% { transform: none; } 40% { transform: translateX(1.6px); } 70% { transform: translateX(-.4px); } }
+@keyframes sway-cursor { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+@keyframes sway-hop { 0%,100% { transform: none; } 22% { transform: translateY(.4px) scale(1.06, .92); } 52% { transform: translateY(-2.5px) scale(.97, 1.03); } 80% { transform: translateY(.2px) scale(1.02, .98); } }
+@keyframes sway-meridian { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes sway-ring { 0%,100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-13deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 75% { transform: rotate(4deg); } }
+@keyframes sway-clap { 0%,100% { transform: none; } 20% { transform: translateX(-1.8px); } 40% { transform: translateX(1.5px); } 60% { transform: translateX(-1px); } 80% { transform: translateX(.5px); } }
+@keyframes sway-rays { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(50deg) scale(.78); } 100% { transform: rotate(90deg) scale(1); } }
+@keyframes sway-tilt { 0%,100% { transform: rotate(0); } 40% { transform: rotate(-18deg); } 70% { transform: rotate(6deg); } }
+@keyframes sway-twinkle { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(.3) rotate(45deg); } 75% { transform: scale(1.25) rotate(80deg); } 100% { transform: scale(1) rotate(90deg); } }
+@keyframes sway-sparkle { 0% { transform: rotate(0) scale(1); } 40% { transform: rotate(45deg) scale(.75); } 100% { transform: rotate(90deg) scale(1); } }
+@keyframes sway-flash { 0%,100% { opacity: 1; transform: scale(1); } 15% { opacity: .25; } 30% { opacity: 1; transform: scale(1.12); } 45% { opacity: .4; } 60% { opacity: 1; transform: scale(1); } }
+@keyframes sway-beat { 0%,100% { transform: scale(1); } 20% { transform: scale(1.2); } 40% { transform: scale(.94); } 60% { transform: scale(1.1); } 80% { transform: scale(.98); } }
+@keyframes sway-star { 0% { transform: rotate(0) scale(1); } 40% { transform: rotate(36deg) scale(.8); } 100% { transform: rotate(72deg) scale(1); } }
+@keyframes sway-compass { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-50deg); } 60% { transform: rotate(25deg); } 82% { transform: rotate(-8deg); } }
+@keyframes sway-shake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(3deg); } }
+@keyframes sway-thumb { 0%,100% { transform: rotate(0); } 40% { transform: rotate(-14deg) translateY(-1px); } 70% { transform: rotate(3deg); } }
+@keyframes sway-plug { 0%,100% { transform: none; } 35% { transform: translateY(-2.2px); } 60% { transform: translateY(.5px); } }
+@keyframes sway-into { 0% { transform: none; opacity: 1; } 55% { transform: translateY(-3.5px) scale(.3); opacity: 0; } 56% { transform: translateY(2px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-flicker { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes sway-drift { 0%,100% { transform: none; } 35% { transform: translateX(1.75px); } 70% { transform: translateX(-1px); } }
+@keyframes sway-fly-r { 0% { transform: none; opacity: 1; } 42% { transform: translateX(8px); opacity: 0; } 43% { transform: translateX(-8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-fly-down { 0% { transform: none; opacity: 1; } 42% { transform: translateY(8px); opacity: 0; } 43% { transform: translateY(-8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-nudge-l { 0%,100% { transform: none; } 40% { transform: translateX(-1.6px); } 70% { transform: translateX(.4px); } }
+@keyframes sway-nudge-up { 0%,100% { transform: none; } 40% { transform: translateY(-1.6px); } 70% { transform: translateY(.4px); } }
+@keyframes sway-nudge-down { 0%,100% { transform: none; } 40% { transform: translateY(1.6px); } 70% { transform: translateY(-.4px); } }
+@keyframes sway-swing { 0%,100% { transform: rotate(0); } 20% { transform: rotate(12deg); } 45% { transform: rotate(-9deg); } 70% { transform: rotate(5deg); } 88% { transform: rotate(-2deg); } }
+@keyframes sway-grow { 0% { transform: scaleY(1); } 30% { transform: scaleY(.2); } 75% { transform: scaleY(1.1); } 100% { transform: scaleY(1); } }
+@keyframes sway-grow-x { 0% { transform: scaleX(1); } 30% { transform: scaleX(.2); } 75% { transform: scaleX(1.1); } 100% { transform: scaleX(1); } }
+@keyframes sway-bounce { 0%,100% { transform: none; } 30% { transform: translateY(-3px); } 55% { transform: none; } 72% { transform: translateY(-1.2px); } 88% { transform: none; } }
+@keyframes sway-pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .55; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes sway-fall { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(3px); opacity: 0; } }
+@keyframes sway-tick { 0% { transform: rotate(0); } 100% { transform: rotate(60deg); } }
+@keyframes sway-jelly { 0%,100% { transform: scale(1, 1); } 25% { transform: scale(1.12, .88); } 50% { transform: scale(.92, 1.08); } 75% { transform: scale(1.04, .96); } }
+@keyframes sway-float { 0%,100% { transform: none; } 50% { transform: translateY(-1.5px); } }
+@keyframes sway-sway { 0%,100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
+@keyframes sway-fade { 0%,100% { opacity: 1; } 45% { opacity: .15; } }
+@keyframes sway-slide-up { 0% { transform: translateY(3px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-slide-r { 0% { transform: translateX(-3px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sway-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes sway-flip-y { 0% { transform: scaleY(1); } 50% { transform: scaleY(-1); } 100% { transform: scaleY(1); } }
+@keyframes sway-zoom { 0%,100% { transform: scale(1); } 45% { transform: scale(1.18); } }
+@keyframes sway-shrink { 0%,100% { transform: scale(1); } 45% { transform: scale(.78); } }
+@keyframes sway-orbit { to { transform: rotate(360deg); } }
+@keyframes sway-swap-a { 0%,100% { transform: none; } 45% { transform: translateX(2.5px); } }
+@keyframes sway-swap-b { 0%,100% { transform: none; } 45% { transform: translateX(-2.5px); } }
+@keyframes sway-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -2; } }
+@keyframes sway-sweep { 0%,100% { transform: none; } 30% { transform: translateY(-4.5px); } 70% { transform: translateY(4.5px); } }

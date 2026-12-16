@@ -1,0 +1,42 @@
+{
+  "name": "sway-icons-vue",
+  "description": "Sway Icons as Vue 3 components. Animated line icons with adjustable stroke, colour and roundness.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Sway Icons contributors",
+  "homepage": "https://sway.kognare.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuparvaCode/sway.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/SuparvaCode/sway/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "sway-icons": "^0.1.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3"
+  },
+  "keywords": [
+    "icons",
+    "vue",
+    "svg",
+    "animated",
+    "sway-icons"
+  ]
+}
