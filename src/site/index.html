@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sway | Free animated SVG icons and fonts</title>
-<meta name="description" content="Browse __COUNT__ free animated icons, adjust the line weight and colours, and copy the SVG or component code. Try four free fonts with your own text.">
+<title>Sway: open icons and fonts</title>
+<meta name="description" content="Sway is a free, open-source set of __COUNT__ animated line icons and four original typefaces. Browse, customise and copy the code for React, Vue, Svelte, the web component or plain SVG.">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="__FONTS__/fonts.css">
@@ -249,11 +249,11 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
   <div class="wrap">
     <div class="intro">
       <div>
-        <h1 id="hIcons">__COUNT__ free line icons</h1>
-        <p class="lede">Hover over the bell to see it ring, or send the paper plane flying. Use Style to change the stroke, corners and colours, then open an icon to copy the SVG.</p>
+        <h1 id="hIcons">Icons that move.</h1>
+        <p class="lede">__COUNT__ original line icons, each with a small hover animation. Change the stroke, corners and colours, then copy what you need. Free and open source under MIT.</p>
         <div class="pill"><span><b>$</b> npm i sway-icons</span><button type="button" class="btn sm" data-copytext="npm i sway-icons">Copy</button></div>
       </div>
-      <div class="strip" id="strip" aria-label="Animation previews"></div>
+      <div class="strip" id="strip" aria-label="A few icons"></div>
     </div>
   </div>
   <div class="tools">
@@ -283,15 +283,15 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
   <div class="wrap">
     <div class="intro">
       <div>
-        <h1 id="hFonts">Four free fonts</h1>
-        <p class="lede">Try a line from your project in all four fonts. Open a family to see how it looks at smaller sizes, check the characters or download the files.</p>
+        <h1 id="hFonts">Type with a hand in it.</h1>
+        <p class="lede">Four original typefaces drawn from scratch for interfaces, headings, long-form reading and notes. Free under the SIL Open Font License.</p>
         <div class="pill"><span><b>$</b> npm i sway-fonts</span><button type="button" class="btn sm" data-copytext="npm i sway-fonts">Copy</button></div>
       </div>
     </div>
   </div>
   <div class="tools">
     <div class="wrap row">
-      <div class="field"><i data-sway="type"></i><input id="ft" type="text" placeholder="Type your text here" aria-label="Preview text" autocomplete="off"><button type="button" class="ib clr" id="ftClr" aria-label="Restore sample text" hidden><i data-sway="close"></i></button></div>
+      <div class="field"><i data-sway="type"></i><input id="ft" type="text" placeholder="Type something to preview" aria-label="Preview text" autocomplete="off"><button type="button" class="ib clr" id="ftClr" aria-label="Back to the sample text" hidden><i data-sway="close"></i></button></div>
       <div class="dd" id="fsDD"></div>
       <div class="seg" id="fw" role="group" aria-label="Weight"><button type="button" data-w="400">Regular</button><button type="button" data-w="700">Bold</button></div>
     </div>
@@ -306,10 +306,10 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
     <div class="code" id="useCode"></div>
     <div class="foot2">
       <span><b>Sway</b> v__VERSION__</span>
-      <span>Icons under the MIT licence</span>
-      <span>Fonts under the SIL Open Font License 1.1</span>
-      <a href="__ZIPICONS__" download id="zipAll">Download all SVGs (ZIP)</a>
-      <span>Animations follow your reduced motion setting</span>
+      <span>Icons: MIT licence</span>
+      <span>Fonts: SIL Open Font License 1.1</span>
+      <a href="__ZIPICONS__" download id="zipAll">Download every icon as SVG</a>
+      <span>Respects reduced motion</span>
     </div>
   </div>
 </section>
@@ -344,7 +344,7 @@ let tT;
 function toast(msg) { const t = $('toast'); t.innerHTML = ico('check') + esc(msg); t.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('show'), 1800); }
 async function copy(text, what) {
   try { await navigator.clipboard.writeText(text); toast((what || 'Code') + ' copied'); }
-  catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} ta.remove(); toast(ok ? (what || 'Code') + ' copied' : 'Couldn’t copy. Select the text and copy it manually.'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} ta.remove(); toast(ok ? (what || 'Code') + ' copied' : 'Copy was blocked here. Select the text to copy it.'); }
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-copytext]'); if (b) copy(b.dataset.copytext, 'Command'); });
 
@@ -444,7 +444,7 @@ function renderGrid() {
   $('count').textContent = list.length === META.length ? `${META.length} icons` : `${list.length} of ${META.length}`;
   if (!list.length) {
     const any = st.cat !== 'All' && q.trim() && META.some((m) => m.name.includes(q.toLowerCase().trim()) || m.tags.some((t) => t.startsWith(q.toLowerCase().trim())));
-    $('grid').innerHTML = any ? `<p class="empty">No results for “${esc(q)}” in ${esc(st.cat)}.<br><br><button type="button" class="btn" data-allcats>Search all categories</button></p>` : `<p class="empty">No icons found for “${esc(q)}”. Try a broader term like “arrow” or “file”.</p>`;
+    $('grid').innerHTML = any ? `<p class="empty">Nothing in ${esc(st.cat)} matches “${esc(q)}”.<br><br><button type="button" class="btn" data-allcats>Search all categories</button></p>` : `<p class="empty">Nothing matches “${esc(q)}” yet. Try a shorter word, like “arrow” or “file”.</p>`;
     return;
   }
   if (st.cat === 'All' && !q.trim()) $('grid').innerHTML = CATS.map((c) => `<h3>${esc(c)}</h3>` + list.filter((m) => m.category === c).map(tile).join('')).join('');
@@ -531,16 +531,7 @@ function iconCode(n, t) {
   const set = r <= 0.25 ? 'svg-sharp' : r >= 1.75 ? 'svg-soft' : 'svg';
   return `${CDN}/dist/${set}/${n}.svg`;
 }
-const ICON_HINTS = {
-  react: 'Import each icon by name. Put sway-hover on the button so the whole button triggers the animation.',
-  vue: 'In Vue 3, classes and attributes on the component pass through to the SVG.',
-  svelte: 'Use this component in Svelte 4 or 5. Import sway.css once in your app.',
-  html: 'Sway replaces each <i data-sway> with an SVG. Add sway-hover to the button or link around it.',
-  wc: 'You can use <sway-icon> directly in HTML without a framework.',
-  svg: 'This SVG keeps your stroke, corners and colours. To animate it on hover, load sway.css and add sway-self to the SVG.',
-  anim: 'Paste the SVG straight into your HTML. The hover animation is inside the file.',
-  url: 'The URL changes as you move the Corners slider between sharp, standard and soft.'
-};
+const ICON_HINTS = { react: 'Every icon is a named export, so your bundle only keeps the ones you import.', vue: 'Works with Vue 3. Classes and attributes pass through to the SVG.', svelte: 'Works with Svelte 4 and 5.', html: 'sway.js swaps each i tag for its SVG. Put sway-hover on the parent that should trigger the motion.', wc: 'The sway-icon element works in any framework or none.', svg: 'A still SVG with your stroke, corners and colours built in. Add sway.css and the class sway-self to make it move.', anim: 'One file that moves on hover with no stylesheet, ready for Figma, Keynote or a plain img-free page.', url: 'A plain file from the CDN. Files come in three corner sets: sharp, default and soft.' };
 function renderIconCode() { const h = $('iCode'); if (h && h._draw) h._draw(); }
 function renderIconSheet() {
   const m = META.find((x) => x.name === sheetName); if (!m) return;
@@ -549,7 +540,7 @@ function renderIconSheet() {
   <div class="sizes">${[16, 20, 24, 32].map((z) => `<div class="sway-hover">${L.svg(m.name, { ...opts(), size: z }).replace('class="sway ', `style="--sway-size:${z}px" class="sway `)}${z}</div>`).join('')}</div>
   <div class="acts"><button type="button" class="btn pri" data-act="svg">${ico('copy')}Copy SVG</button><button type="button" class="btn" data-act="dl">${ico('download')}Download</button><button type="button" class="btn" data-act="name">Copy name</button></div>
   ${m.tags.length ? `<div class="tags">${m.tags.map((t) => `<button type="button" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
-  <div class="lab">Use this icon</div><div class="code" id="iCode"></div>`;
+  <div class="lab">Use it</div><div class="code" id="iCode"></div>`;
   $('iCode')._draw = CodeBox($('iCode'), 'icon', ICON_TABS, (t) => iconCode(m.name, t), (t) => ICON_HINTS[t]);
 }
 function openSheet(kind, name) {
@@ -582,7 +573,7 @@ const fw = (f) => f.weights.includes(st.fw) ? st.fw : 400;
 function renderFonts() {
   document.querySelectorAll('#fw button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.w === st.fw));
   $('ftClr').hidden = !st.ftext;
-  $('flist').innerHTML = FONTS.map((f) => `<button type="button" class="fcard" data-f="${f.id}"><div class="fh"><b>${esc(f.name)}</b><span>${esc(f.kind)} · ${f.weights.length === 1 ? '1 style' : f.weights.length + ' styles'}</span>${ico('chevron-right').replace('class="sway', 'class="go sway')}</div><div class="sample" style="font-family:${esc(f.stack)};font-weight:${fw(f)};--fs:${st.fsize}px">${esc(fText() || f.sample)}</div>${f.weights.includes(st.fw) ? '' : '<div class="fnote">This font only comes in Regular.</div>'}</button>`).join('');
+  $('flist').innerHTML = FONTS.map((f) => `<button type="button" class="fcard" data-f="${f.id}"><div class="fh"><b>${esc(f.name)}</b><span>${esc(f.kind)} · ${f.weights.length === 1 ? '1 style' : f.weights.length + ' styles'}</span>${ico('chevron-right').replace('class="sway', 'class="go sway')}</div><div class="sample" style="font-family:${esc(f.stack)};font-weight:${fw(f)};--fs:${st.fsize}px">${esc(fText() || f.sample)}</div>${f.weights.includes(st.fw) ? '' : '<div class="fnote">Available in Regular only.</div>'}</button>`).join('');
 }
 $('ft').value = st.ftext;
 $('ft').addEventListener('input', () => { st.ftext = $('ft').value; save(); renderFonts(); });
@@ -599,13 +590,7 @@ function fontCode(f, t) {
   if (t === 'css') return `font-family: ${f.stack};\nfont-weight: ${w};`;
   return f.weights.map((x) => `@font-face {\n  font-family: "${f.name}";\n  src: url("${CDN}/packages/fonts/woff2/${f.file}-${x === 700 ? 'Bold' : 'Regular'}.woff2") format("woff2");\n  font-weight: ${x};\n  font-display: swap;\n}`).join('\n');
 }
-const FONT_HINTS = {
-  link: 'Add the link inside the <head> of your page to load this font family.',
-  import: 'Put the @import line at the top of your stylesheet, before any style rules.',
-  npm: 'Run the install command in your project folder, then add the import to your app’s entry file.',
-  css: 'Once the font has loaded, paste these lines into the CSS rule for your text.',
-  face: 'Keep the weights you need. If you host the fonts yourself, point each URL to your WOFF2 file.'
-};
+const FONT_HINTS = { link: 'Paste the link in the <head> of your page. It loads only this family.', import: 'Put this at the top of your stylesheet.', npm: 'Bundlers pick up the font files from the package.', css: 'Use this once the family is loaded.', face: 'For self-hosting, or to load just the weights you use.' };
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?\'"“”‘’-–—()[]{}/&@#%$€£₹*+=×<>•…°©';
 function renderFontSheet() {
   const f = FONTS.find((x) => x.id === sheetName); if (!f) return;
@@ -614,17 +599,17 @@ function renderFontSheet() {
   <div class="big" style="font-family:${esc(f.stack)};font-weight:${w}">Aa Gg 123</div>
   <p class="lede" style="font-size:14.5px">${esc(f.blurb)}</p>
   <div class="acts" style="margin-top:14px">${CFG.zips ? `<a class="btn pri" href="${esc(f.zip)}" download>${ico('download')}Download family</a>` : f.weights.map((x, i) => `<a class="btn${i ? '' : ' pri'}" href="assets/fonts/ttf/${f.file}-${x === 700 ? 'Bold' : 'Regular'}.ttf" download>${ico('download')}${x === 700 ? 'Bold' : 'Regular'} TTF</a>`).join('')}<button type="button" class="btn" data-act="fcopy" data-v="font-family: ${esc(f.stack)};">Copy CSS</button></div>
-  <div class="lab">Use this font</div><div class="code" id="fCode"></div>
+  <div class="lab">Use it</div><div class="code" id="fCode"></div>
   <div class="lab">Sizes</div><div class="water" style="font-family:${esc(f.stack)};font-weight:${w}">${[14, 18, 24, 32, 48].map((z) => `<div><small>${z}</small><span style="font-size:${z}px">${esc(txt)}</span></div>`).join('')}</div>
   ${f.weights.length > 1 ? `<div class="lab">Weights</div><div class="water" style="font-family:${esc(f.stack)}">${f.weights.map((x) => `<div><small>${x}</small><span style="font-size:28px;font-weight:${x}">${esc(txt)}</span></div>`).join('')}</div>` : ''}
   <div class="lab">Characters</div><div class="glyphs" style="font-family:${esc(f.stack)};font-weight:${w}">${[...GLYPHS].map((c) => `<span>${esc(c)}</span>`).join('')}</div>
-  <div class="lab">Font details</div><dl class="meta"><dt>Licence</dt><dd>SIL Open Font License 1.1</dd><dt>Files</dt><dd>WOFF2 and TTF</dd><dt>Glyphs</dt><dd>112, including unaccented Latin letters</dd><dt>Kerning</dt><dd>About 2,000 pairs</dd></dl>`;
+  <div class="lab">About</div><dl class="meta"><dt>Licence</dt><dd>SIL Open Font License 1.1</dd><dt>Files</dt><dd>WOFF2 and TTF</dd><dt>Glyphs</dt><dd>112, Latin without accents for now</dd><dt>Kerning</dt><dd>About 2,000 pairs</dd></dl>`;
   CodeBox($('fCode'), 'font', FONT_TABS, (t) => fontCode(f, t), (t) => FONT_HINTS[t]);
 }
 
 /* ---------- get started ---------- */
 const USE = {
-  icons: { lede: 'For a single icon, open it and choose Copy SVG. To make the bell ring when someone hovers over a button, add sway-hover to the button.', tabs: [['cdn', 'CDN'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['js', 'JavaScript'], ['sprite', 'SVG sprite']],
+  icons: { lede: 'Load Sway from the CDN, or install the package for your framework. Icons stay still until you hover over the element marked sway-hover.', tabs: [['cdn', 'CDN'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['js', 'JavaScript'], ['sprite', 'SVG sprite']],
     code: (t) => ({
       cdn: `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n<button class="sway-hover">\n  <i data-sway="bell-ring"></i> Notifications\n</button>\n\n<sway-icon name="rocket" size="28"></sway-icon>`,
       react: `npm i sway-icons sway-icons-react\n\nimport 'sway-icons/sway.css';\nimport { BellRing } from 'sway-icons-react';\n\n<button className="sway-hover">\n  <BellRing size={20} stroke={1.8} roundness={1.5} />\n</button>`,
@@ -633,7 +618,7 @@ const USE = {
       js: `npm i sway-icons\n\nimport Sway from 'sway-icons';\n\nSway.svg('search', { size: 20, stroke: 1.8, roundness: 0.4 }); // SVG string\nSway.names;            // every icon name\nSway.play(element);    // play an icon's motion once`,
       sprite: `<svg width="24" height="24"><use href="${CDN}/dist/sprite.svg#sway-heart"/></svg>\n\n<!-- one file per icon -->\n<img src="${CDN}/dist/svg/heart.svg" width="24" height="24" alt="">`
     })[t] },
-  fonts: { lede: 'Open a font and choose Download family. Use the WOFF2 files on your website or install the TTF files on your computer.', tabs: [['link', 'Link tag'], ['import', '@import'], ['npm', 'npm'], ['all', 'All families']],
+  fonts: { lede: 'Link one family or all four from the CDN, or install the package. Each family ships as WOFF2 for the web and TTF for your computer.', tabs: [['link', 'Link tag'], ['import', '@import'], ['npm', 'npm'], ['all', 'All families']],
     code: (t) => ({
       link: `<link rel="stylesheet" href="${CDN}/packages/fonts/kiln-sans.css">\n\n<style>\n  body { font-family: "Kiln Sans", system-ui, sans-serif; }\n</style>`,
       import: `@import url("${CDN}/packages/fonts/vellum-serif.css");\n\nh1 { font-family: "Vellum Serif", Georgia, serif; }`,

@@ -28,10 +28,10 @@ const OUT = FINAL + '.building';
 const A = path.join(OUT, 'assets');
 
 const FONTS = [
-  { id: 'kiln-sans', file: 'KilnSans', name: 'Kiln Sans', kind: 'Sans serif', weights: [400, 700], stack: '"Kiln Sans", system-ui, sans-serif', sample: 'Two tickets to the coast', blurb: 'Kiln Sans has tall lowercase letters and plenty of space inside each curve. Try it at 14px, about the size of a label on a form.' },
-  { id: 'plumb-grotesk', file: 'PlumbGrotesk', name: 'Plumb Grotesk', kind: 'Grotesk', weights: [400, 700], stack: '"Plumb Grotesk", system-ui, sans-serif', sample: '08:35 from Platform 4', blurb: 'Look at the slightly squared curves of the 0 and the 8. Every digit takes up the same width, so times and prices line up neatly in a column.' },
-  { id: 'vellum-serif', file: 'VellumSerif', name: 'Vellum Serif', kind: 'Serif', weights: [400, 700], stack: '"Vellum Serif", Georgia, serif', sample: 'Between two tunnels, a glimpse of the sea.', blurb: 'The fine strokes in Vellum Serif stand out in a large headline. Set a paragraph in Regular to see how the letters sit together at reading size.' },
-  { id: 'margin-hand', file: 'MarginHand', name: 'Margin Hand', kind: 'Handwriting', weights: [400], stack: '"Margin Hand", cursive', sample: 'Save me a window seat!', blurb: 'Margin Hand leans a little to the right, like a note written with a felt-tip pen. It works well for a few words beside a sketch or under a photo.' }
+  { id: 'kiln-sans', file: 'KilnSans', name: 'Kiln Sans', kind: 'Sans serif', weights: [400, 700], stack: '"Kiln Sans", system-ui, sans-serif', sample: 'Warm, open letters for interfaces and everyday reading.', blurb: 'A warm humanist sans with a large x-height and open, round letters. Built for interfaces and body text.' },
+  { id: 'plumb-grotesk', file: 'PlumbGrotesk', name: 'Plumb Grotesk', kind: 'Grotesk', weights: [400, 700], stack: '"Plumb Grotesk", system-ui, sans-serif', sample: 'Revenue up 24% in Q3, with 1,280 new teams.', blurb: 'A precise, squarish grotesk with superellipse bowls and tabular figures. Good for headings, numbers and dashboards.' },
+  { id: 'vellum-serif', file: 'VellumSerif', name: 'Vellum Serif', kind: 'Serif', weights: [400, 700], stack: '"Vellum Serif", Georgia, serif', sample: 'Every good story begins with a single quiet line.', blurb: 'An editorial serif with high contrast, bracketed serifs and ball terminals. For titles and long reading.' },
+  { id: 'margin-hand', file: 'MarginHand', name: 'Margin Hand', kind: 'Handwriting', weights: [400], stack: '"Margin Hand", cursive', sample: 'Remember to call Maya back before lunch!', blurb: 'Neat handwriting with a soft marker stroke and a gentle slant, like notes in a margin.' }
 ];
 
 fs.rmSync(OUT, { recursive: true, force: true });
