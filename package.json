@@ -35,6 +35,8 @@
   },
   "files": [
     "dist",
+    "skills",
+    "llms.txt",
     "LICENSE",
     "README.md"
   ],
@@ -42,7 +44,8 @@
     "*.css"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/packages.mjs && node scripts/site.mjs",
+    "build": "node scripts/build.mjs && node scripts/packages.mjs && node scripts/agents.mjs && node scripts/site.mjs",
+    "build:agents": "node scripts/agents.mjs",
     "build:icons": "node scripts/build.mjs",
     "build:packages": "node scripts/packages.mjs",
     "build:site": "node scripts/site.mjs",

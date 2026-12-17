@@ -58,12 +58,48 @@ function swayNode0(s, k) {
   if (t === 'g') return { tag: 'g', a: { transform: s[1] || null, 'class': s[3] }, c: s[2].map(function (x) { return swayNode(x, k); }) };
   throw new Error('Unknown shape ' + t);
 }
-/* icon: { n: name, s: shapes }. opts: { size, stroke, roundness, className, title, color } */
+/* motion: 'hover' (default, moves on hover or focus), 'loop' (moves all the time), 'off' (never moves). */
+function swayMotion(m) {
+  if (m == null || m === '' || m === true || m === 'hover' || m === 'on') return '';
+  if (m === 'loop' || m === 'infinite') return 'sway-loop';
+  if (m === 'off' || m === 'none' || m === false || m === 'false' || m === 'still') return 'sway-still';
+  if (m === 'self') return 'sway-self';
+  return '';
+}
+/* hover: what pointing at or focusing the icon does. 'motion' (default), 'color' (colour change, no motion),
+   'both', or 'none'. A hover colour option on its own turns on 'both'. */
+function swayHover(h, o) {
+  o = o || {};
+  if (h == null || h === '' || h === true) h = (o.hoverColor || o.hoverAccent || o.hoverFill) ? 'both' : 'motion';
+  if (h === false || h === 'false' || h === 'off') h = 'none';
+  if (h === 'colour') h = 'color';
+  if (h === 'color') return 'sway-calm sway-hc';
+  if (h === 'both' || h === 'motion+color' || h === 'all') return 'sway-hc';
+  if (h === 'none' || h === 'still') return 'sway-calm';
+  return '';
+}
+/* Colours and timing become CSS custom properties on the <svg>, so CSS can still override them. */
+var SWAY_VARS = [['accent', '--sway-accent'], ['fill', '--sway-fill'], ['hoverColor', '--sway-hover-color'], ['hoverAccent', '--sway-hover-accent'], ['hoverFill', '--sway-hover-fill'], ['transition', '--sway-transition'], ['speed', '--sway-speed']];
+function swayCss(v) { return String(v).replace(/[;{}<>"\\]/g, '').trim(); }
+function swayStyle(o) {
+  var st = [];
+  if (o.color) st.push('color:' + swayCss(o.color));
+  for (var i = 0; i < SWAY_VARS.length; i++) {
+    var v = o[SWAY_VARS[i][0]];
+    if (v == null || v === '') continue;
+    if (SWAY_VARS[i][0] === 'transition' && /^\d+(\.\d+)?$/.test(String(v))) v = v + 'ms';
+    st.push(SWAY_VARS[i][1] + ':' + swayCss(v));
+  }
+  return st.length ? st.join(';') : null;
+}
+/* icon: { n: name, s: shapes }. opts: { size, stroke, roundness, className, title, color, motion,
+   hover, accent, fill, hoverColor, hoverAccent, hoverFill, transition, speed } */
 function swayTree(icon, o) {
   o = o || {};
   var k = o.roundness == null ? 1 : +o.roundness, sharp = k < 0.35;
-  var a = { xmlns: 'http://www.w3.org/2000/svg', 'class': 'sway sway-' + icon.n + (o.className ? ' ' + o.className : ''), viewBox: '0 0 24 24', width: o.size || 24, height: o.size || 24,
-    fill: 'none', stroke: 'currentColor', style: o.color ? 'color:' + o.color : null, 'stroke-width': o.stroke || 1.6, 'stroke-linecap': sharp ? 'square' : 'round', 'stroke-linejoin': sharp ? 'miter' : 'round' };
+  var mc = swayMotion(o.motion), hc = mc === 'sway-still' ? swayHover(o.hover, o).replace('sway-calm', '').trim() : swayHover(o.hover, o);
+  var a = { xmlns: 'http://www.w3.org/2000/svg', 'class': 'sway sway-' + icon.n + (mc ? ' ' + mc : '') + (hc ? ' ' + hc : '') + (o.className ? ' ' + o.className : ''), viewBox: '0 0 24 24', width: o.size || 24, height: o.size || 24,
+    fill: 'none', stroke: 'currentColor', style: swayStyle(o), 'stroke-width': o.stroke || 1.6, 'stroke-linecap': sharp ? 'square' : 'round', 'stroke-linejoin': sharp ? 'miter' : 'round' };
   if (sharp) a['stroke-miterlimit'] = 8;
   if (o.title) { a.role = 'img'; } else a['aria-hidden'] = 'true';
   var kids = icon.s.map(function (x) { return swayNode(x, k); });
@@ -79,4 +115,4 @@ function swayString(node) {
   return s + '>' + node.c.map(swayString).join('') + '</' + node.tag + '>';
 }
 function swaySvg(icon, o) { return swayString(swayTree(icon, o)); }
-export { swayTree, swayString, swaySvg, swayPoly };
+export { swayTree, swayString, swaySvg, swayPoly, swayMotion, swayHover, swayStyle };

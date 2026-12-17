@@ -1,5 +1,5 @@
 import { SvelteComponent } from 'svelte';
-export interface SwayIconProps { size?: number | string; stroke?: number | string; roundness?: number | string; title?: string; color?: string; class?: string }
+export interface SwayIconProps { size?: number | string; stroke?: number | string; roundness?: number | string; title?: string; color?: string; motion?: 'hover' | 'loop' | 'off'; hover?: 'motion' | 'color' | 'both' | 'none'; accent?: string; fill?: string; hoverColor?: string; hoverAccent?: string; hoverFill?: string; transition?: string | number; speed?: number | string; class?: string }
 export declare class Icon extends SvelteComponent<SwayIconProps & { icon: import('sway-icons').SwayIconData }> {}
 export declare class ArrowUp extends SvelteComponent<SwayIconProps> {}
 export declare class ArrowRight extends SvelteComponent<SwayIconProps> {}
@@ -315,6 +315,16 @@ export declare class Database extends SvelteComponent<SwayIconProps> {}
 export declare class Plug extends SvelteComponent<SwayIconProps> {}
 export declare class SquareTerminal extends SvelteComponent<SwayIconProps> {}
 export declare class GraphNodes extends SvelteComponent<SwayIconProps> {}
+export declare class Api extends SvelteComponent<SwayIconProps> {}
+export declare class Container extends SvelteComponent<SwayIconProps> {}
+export declare class Deploy extends SvelteComponent<SwayIconProps> {}
+export declare class Pipeline extends SvelteComponent<SwayIconProps> {}
+export declare class GitCompare extends SvelteComponent<SwayIconProps> {}
+export declare class Regex extends SvelteComponent<SwayIconProps> {}
+export declare class CodeXml extends SvelteComponent<SwayIconProps> {}
+export declare class Cluster extends SvelteComponent<SwayIconProps> {}
+export declare class Lambda extends SvelteComponent<SwayIconProps> {}
+export declare class Flask extends SvelteComponent<SwayIconProps> {}
 export declare class Sparkle extends SvelteComponent<SwayIconProps> {}
 export declare class Sparkles extends SvelteComponent<SwayIconProps> {}
 export declare class Bot extends SvelteComponent<SwayIconProps> {}
@@ -330,6 +340,16 @@ export declare class Routines extends SvelteComponent<SwayIconProps> {}
 export declare class History extends SvelteComponent<SwayIconProps> {}
 export declare class Memory extends SvelteComponent<SwayIconProps> {}
 export declare class ScanEye extends SvelteComponent<SwayIconProps> {}
+export declare class AiChip extends SvelteComponent<SwayIconProps> {}
+export declare class NeuralNetwork extends SvelteComponent<SwayIconProps> {}
+export declare class AiModel extends SvelteComponent<SwayIconProps> {}
+export declare class AiSearch extends SvelteComponent<SwayIconProps> {}
+export declare class AiImage extends SvelteComponent<SwayIconProps> {}
+export declare class AiCode extends SvelteComponent<SwayIconProps> {}
+export declare class AiVoice extends SvelteComponent<SwayIconProps> {}
+export declare class AiWrite extends SvelteComponent<SwayIconProps> {}
+export declare class Tokens extends SvelteComponent<SwayIconProps> {}
+export declare class MessageBot extends SvelteComponent<SwayIconProps> {}
 export declare class Lock extends SvelteComponent<SwayIconProps> {}
 export declare class Unlock extends SvelteComponent<SwayIconProps> {}
 export declare class Key extends SvelteComponent<SwayIconProps> {}
@@ -344,6 +364,17 @@ export declare class Asterisk extends SvelteComponent<SwayIconProps> {}
 export declare class BadgeCheck extends SvelteComponent<SwayIconProps> {}
 export declare class Vault extends SvelteComponent<SwayIconProps> {}
 export declare class Password extends SvelteComponent<SwayIconProps> {}
+export declare class Certificate extends SvelteComponent<SwayIconProps> {}
+export declare class ShieldLock extends SvelteComponent<SwayIconProps> {}
+export declare class LockKeyhole extends SvelteComponent<SwayIconProps> {}
+export declare class Firewall extends SvelteComponent<SwayIconProps> {}
+export declare class Vpn extends SvelteComponent<SwayIconProps> {}
+export declare class Virus extends SvelteComponent<SwayIconProps> {}
+export declare class UserLock extends SvelteComponent<SwayIconProps> {}
+export declare class TwoFactor extends SvelteComponent<SwayIconProps> {}
+export declare class Radar extends SvelteComponent<SwayIconProps> {}
+export declare class DatabaseLock extends SvelteComponent<SwayIconProps> {}
+export declare class Incognito extends SvelteComponent<SwayIconProps> {}
 export declare class User extends SvelteComponent<SwayIconProps> {}
 export declare class Users extends SvelteComponent<SwayIconProps> {}
 export declare class UserPlus extends SvelteComponent<SwayIconProps> {}
@@ -583,3 +614,23 @@ export declare class TrophyStar extends SvelteComponent<SwayIconProps> {}
 export declare class Whistle extends SvelteComponent<SwayIconProps> {}
 export declare class MusicGuitar extends SvelteComponent<SwayIconProps> {}
 export declare class Crayon extends SvelteComponent<SwayIconProps> {}
+export declare class FilmReel extends SvelteComponent<SwayIconProps> {}
+export declare class Popcorn extends SvelteComponent<SwayIconProps> {}
+export declare class MovieCamera extends SvelteComponent<SwayIconProps> {}
+export declare class Masks extends SvelteComponent<SwayIconProps> {}
+export declare class DirectorChair extends SvelteComponent<SwayIconProps> {}
+export declare class Spotlight extends SvelteComponent<SwayIconProps> {}
+export declare class TvRetro extends SvelteComponent<SwayIconProps> {}
+export declare class Remote extends SvelteComponent<SwayIconProps> {}
+export declare class Headset extends SvelteComponent<SwayIconProps> {}
+export declare class Glasses3d extends SvelteComponent<SwayIconProps> {}
+export declare class MicVocal extends SvelteComponent<SwayIconProps> {}
+export declare class Piano extends SvelteComponent<SwayIconProps> {}
+export declare class Curtains extends SvelteComponent<SwayIconProps> {}
+export declare class Shout extends SvelteComponent<SwayIconProps> {}
+export declare class Anger extends SvelteComponent<SwayIconProps> {}
+export declare class Onigiri extends SvelteComponent<SwayIconProps> {}
+export declare class Ramen extends SvelteComponent<SwayIconProps> {}
+export declare class Torii extends SvelteComponent<SwayIconProps> {}
+export declare class CherryBlossom extends SvelteComponent<SwayIconProps> {}
+export declare class Lantern extends SvelteComponent<SwayIconProps> {}

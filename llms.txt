@@ -1,0 +1,27 @@
+# Sway
+
+> Sway is a free, open-source set of 633 animated line icons and four original typefaces (Kiln Sans, Plumb Grotesk, Vellum Serif, Margin Hand). Icons are MIT licensed, fonts are SIL OFL 1.1. Packages exist for plain HTML (CDN), React, Vue 3, Svelte and a web component.
+
+Icons are 24 by 24, follow currentColor, and play a short hover motion. Each icon also takes a motion setting: hover (default), loop (plays on repeat) or off (stays still), as a motion prop in React, Vue and Svelte, a motion attribute on <sway-icon>, data-motion on <i data-sway>, or the class sway-loop or sway-still on a plain SVG. A hover setting picks what hover or focus does: motion (default), color (colour change, no motion), both, or none, with hover colours as hoverColor, hoverAccent and hoverFill props (hover-color, hover-accent, hover-fill attributes) or the CSS variables --sway-hover-color, --sway-hover-accent, --sway-hover-fill, and the colour fade as transition or --sway-transition. On a plain SVG the classes are sway-hc (hover colour) and sway-calm (no hover motion). Sway draws no company logos: for a brand, use the closest generic icon (its keywords in the icon index name the brands), or a dedicated brand icon set alongside Sway. Names are kebab-case; React, Vue and Svelte components use the PascalCase name (arrow-up-right becomes ArrowUpRight). Only use names from the icon index.
+
+## Docs
+
+- [Agent skill](https://github.com/SuparvaCode/sway/blob/main/skills/sway/SKILL.md): install, usage, motion classes, CSS variables, fonts
+- [README](https://github.com/SuparvaCode/sway/blob/main/README.md): full documentation
+- [Full guide for language models](https://sway.kognare.com/llms-full.txt): this file plus the skill and every icon name
+
+## Data
+
+- [Icon index (JSON)](https://sway.kognare.com/icons.json): array of { name, category, tags, keywords }. keywords lists company and product names this generic icon stands in for (Sway draws no logos)
+- [Icon index (Markdown)](https://github.com/SuparvaCode/sway/blob/main/skills/sway/references/icons.md)
+
+## Quick use
+
+- CDN: https://cdn.jsdelivr.net/gh/SuparvaCode/sway@v0.1.0/dist/sway.css and .../dist/sway.js with data-auto, then <i data-sway="bell-ring"></i> or <sway-icon name="rocket"></sway-icon>
+- npm: sway-icons (core and CSS), sway-icons-react, sway-icons-vue, sway-icons-svelte, sway-fonts
+- Fonts CDN: https://cdn.jsdelivr.net/gh/SuparvaCode/sway@v0.1.0/packages/fonts/fonts.css
+
+## Optional
+
+- [Browse and customise icons](https://sway.kognare.com)
+- [Source code](https://github.com/SuparvaCode/sway)

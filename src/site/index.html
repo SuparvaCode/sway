@@ -3,8 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sway: open icons and fonts</title>
-<meta name="description" content="Sway is a free, open-source set of __COUNT__ animated line icons and four original typefaces. Browse, customise and copy the code for React, Vue, Svelte, the web component or plain SVG.">
+<title>Sway: free animated icons and open-source fonts</title>
+<meta name="description" content="__COUNT__ free, open-source animated line icons and four original fonts. Change stroke, colour and corners, then copy code for React, Vue, Svelte or HTML.">
+<link rel="canonical" href="__SITE__/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Sway guide for language models">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sway">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:title" content="Sway: __COUNT__ animated icons and 4 open-source fonts">
+<meta property="og:description" content="Free, open-source line icons that move on hover, plus four original typefaces. For React, Vue, Svelte and plain HTML.">
+<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sway: icons that move, fonts to match. __COUNT__ animated icons and 4 original fonts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sway: __COUNT__ animated icons and 4 open-source fonts">
+<meta name="twitter:description" content="Free, open-source line icons that move on hover, plus four original typefaces. For React, Vue, Svelte and plain HTML.">
+<meta name="twitter:image" content="__SITE__/og.png">
+<script type="application/ld+json">__LDJSON__</script>
+<meta name="claude:search" content="Sway, a free open-source library of __COUNT__ animated line icons in __CATS__ categories and four original typefaces (Kiln Sans, Plumb Grotesk, Vellum Serif, Margin Hand). Search icons, change size, stroke, corner roundness, colour, accent and two-tone fill, copy SVG or code for React, Vue, Svelte, HTML and the web component. Preview fonts with your own text and copy embed code.">
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="__FONTS__/fonts.css">
@@ -125,6 +144,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px color
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .22s var(--ease)}
 .switch:checked{background:#34c759}
 .switch:checked::after{transform:translateX(14px)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 4px}
 .mini{display:inline-flex;padding:2px;border-radius:8px;background:var(--hover);gap:1px}
 .mini button{flex:none;border:0;background:none;padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--soft)}
 .mini button[aria-pressed=true]{background:var(--raise);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .1)}
@@ -164,6 +184,8 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
 .hint{font-size:12.5px;color:var(--soft);margin:0;padding:0 16px 12px}
 .foot2{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 40px;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 22px}
 .foot2 b{color:var(--ink);font-weight:600}
+.foot2 .bl{flex-basis:100%;max-width:62ch;line-height:1.5}
+.bnote{grid-column:1/-1;margin:0;padding:6px 6px 12px;font-size:13px;line-height:1.5;color:var(--soft);max-width:70ch}
 
 /* sheet */
 .sheet{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);max-width:none;height:100dvh;max-height:none;border:0;border-left:1px solid var(--line);padding:0;background:var(--bg);color:var(--ink);box-shadow:-12px 0 40px rgb(0 0 0 / .12);overflow:hidden;
@@ -250,7 +272,7 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
     <div class="intro">
       <div>
         <h1 id="hIcons">Icons that move.</h1>
-        <p class="lede">__COUNT__ original line icons, each with a small hover animation. Change the stroke, corners and colours, then copy what you need. Free and open source under MIT.</p>
+        <p class="lede">__COUNT__ original line icons with a small hover animation each. Change the stroke, corners and colours, then copy what you need. Free and open source under MIT.</p>
         <div class="pill"><span><b>$</b> npm i sway-icons</span><button type="button" class="btn sm" data-copytext="npm i sway-icons">Copy</button></div>
       </div>
       <div class="strip" id="strip" aria-label="A few icons"></div>
@@ -266,6 +288,9 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
           <div class="pr"><span>Size</span><div class="mini" id="sizeSeg"></div><span></span></div>
           <div class="pr"><span>Stroke</span><input type="range" id="stroke" min="1" max="2.5" step="0.1" aria-label="Stroke width"><output id="oStroke"></output></div>
           <div class="pr"><span>Corners</span><input type="range" id="round" min="0" max="2" step="0.1" aria-label="Corner roundness, 0 is sharp and 2 is soft"><output id="oRound"></output></div>
+          <div class="pr"><span>Motion</span><div class="mini" id="motionSeg" role="group" aria-label="Motion"></div><span></span></div>
+          <div class="pr"><span>Hover</span><div class="mini" id="hoverSeg" role="group" aria-label="What hover does"></div><span></span></div>
+          <div class="pr full" id="hcRow"><span>Hover colour</span><div class="sw" id="swHover"></div></div>
           <div class="pr"><span>Speed</span><input type="range" id="speed" min="0.5" max="2" step="0.1" aria-label="Motion speed"><output id="oSpeed"></output></div>
           <div class="pr full"><span>Colour</span><div class="sw" id="swColor"></div></div>
           <div class="pr full"><span>Accent</span><div class="sw" id="swAcc"></div></div>
@@ -284,7 +309,7 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
     <div class="intro">
       <div>
         <h1 id="hFonts">Type with a hand in it.</h1>
-        <p class="lede">Four original typefaces drawn from scratch for interfaces, headings, long-form reading and notes. Free under the SIL Open Font License.</p>
+        <p class="lede">Four original typefaces drawn from scratch, for interfaces, headings, long reading and notes. Free under the SIL Open Font License.</p>
         <div class="pill"><span><b>$</b> npm i sway-fonts</span><button type="button" class="btn sm" data-copytext="npm i sway-fonts">Copy</button></div>
       </div>
     </div>
@@ -310,9 +335,11 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
       <span>Fonts: SIL Open Font License 1.1</span>
       <a href="__ZIPICONS__" download id="zipAll">Download every icon as SVG</a>
       <span>Respects reduced motion</span>
+      <span class="bl" id="brand-logos"><b>Brand logos:</b> Sway draws no company logos. Search a brand name to find the closest generic icon. If you need the real logos, use a dedicated brand icon set alongside Sway and follow each company's brand rules.</span>
     </div>
   </div>
 </section>
+<noscript><section class="wrap" style="padding:32px 0"><h2>Sway icons and fonts</h2><p>Sway is a free, open-source set of __COUNT__ animated line icons in __CATS__ categories and four original typefaces: Kiln Sans, Plumb Grotesk, Vellum Serif and Margin Hand. Icons are MIT licensed and fonts use the SIL Open Font License. Sway draws no company logos; if you need them, use a dedicated brand icon set alongside Sway and follow each company's brand rules. Turn on JavaScript to browse and customise them, or read the <a href="llms.txt">plain-text guide</a> and the <a href="icons.json">icon index</a>.</p></section></noscript>
 </main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sTitle"><div class="in" id="sheetIn"></div></dialog>
@@ -332,11 +359,12 @@ const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, a, b) => b.toUpperCase()).repl
 const CDN = CFG.cdn;
 
 /* ---------- settings ---------- */
-const DEF = { view: 'icons', theme: 'auto', cat: 'All', size: 28, stroke: 1.6, round: 1, speed: 1, color: 'auto', accent: 'auto', duo: false, ftext: '', fsize: 44, fw: 400, useTab: {} };
+const DEF = { view: 'icons', theme: 'auto', cat: 'All', size: 28, stroke: 1.6, round: 1, speed: 1, motion: 'hover', hover: 'motion', hcolor: 'auto', color: 'auto', accent: 'auto', duo: false, ftext: '', fsize: 44, fw: 400, useTab: {} };
 let st = { ...DEF };
 try { const s = JSON.parse(localStorage.getItem('sway-site') || 'null'); if (s) st = { ...DEF, ...s }; } catch (e) {}
 const save = () => { try { localStorage.setItem('sway-site', JSON.stringify(st)); } catch (e) {} };
 const COLORS = ['auto', '#1d1d1f', '#64748b', '#2b5cf0', '#0f766e', '#c2410c', '#be123c', '#7c3aed'];
+const HCOLORS = ['auto', '#2b5cf0', '#e4572e', '#16a34a', '#db2777', '#f59e0b', '#7c3aed'];
 const ACCENTS = ['auto', 'off', '#2b5cf0', '#e4572e', '#16a34a', '#db2777', '#f59e0b', '#0891b2'];
 
 /* ---------- toast and copy ---------- */
@@ -414,6 +442,8 @@ function applyVars() {
   g.setProperty('--acc', acc);
   const base = st.accent === 'off' ? 'var(--icon)' : acc;
   g.setProperty('--fil', st.duo ? `color-mix(in srgb, ${base} 18%, transparent)` : 'none');
+  g.setProperty('--sway-hover-color', st.hcolor === 'auto' ? 'var(--brand)' : st.hcolor);
+  g.setProperty('--sway-hover-fill', st.duo ? `color-mix(in srgb, ${st.hcolor === 'auto' ? 'var(--brand)' : st.hcolor} 18%, transparent)` : 'none');
   $('grid').style.setProperty('--sway-size', st.size + 'px');
 }
 const fillRange = (el) => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
@@ -427,16 +457,21 @@ function syncStyle() {
   $('sizeSeg').innerHTML = [20, 24, 28, 36, 48].map((z) => `<button type="button" data-z="${z}" aria-pressed="${st.size === z}">${z}</button>`).join('');
   for (const [k, o, f] of [['stroke', 'oStroke', (v) => v.toFixed(1)], ['round', 'oRound', (v) => v.toFixed(1)], ['speed', 'oSpeed', (v) => v.toFixed(1) + 'x']]) { $(k).value = st[k]; $(o).textContent = f(+st[k]); fillRange($(k)); }
   $('duo').checked = st.duo;
+  $('motionSeg').innerHTML = MOTIONS.map(([v, t, d]) => `<button type="button" data-m="${v}" title="${d}" aria-pressed="${st.motion === v}">${t}</button>`).join('');
   swatches('swColor', COLORS, 'color', 'Colour'); swatches('swAcc', ACCENTS, 'accent', 'Accent');
+  $('hoverSeg').innerHTML = HOVERS.map(([v, t, d]) => `<button type="button" data-h="${v}" title="${d}" aria-pressed="${st.hover === v}">${t}</button>`).join('');
+  swatches('swHover', HCOLORS, 'hcolor', 'Hover colour'); $('hcRow').hidden = !/color|both/.test(st.hover);
 }
 makePop($('styleDD'), $('styleBtn'), $('stylePanel'), () => { const f = $('stylePanel').querySelector('button,input'); f && f.focus(); });
 
 /* ---------- icons: grid ---------- */
-const opts = () => ({ roundness: st.round });
+const MOTIONS = [['hover', 'Hover', 'Moves when you hover or focus'], ['loop', 'Loop', 'Plays on repeat'], ['off', 'Off', 'Stays still']];
+const HOVERS = [['motion', 'Motion', 'Moves on hover or focus'], ['color', 'Colour', 'Changes colour, no motion'], ['both', 'Both', 'Moves and changes colour'], ['none', 'None', 'Nothing happens on hover']];
+const opts = () => ({ roundness: st.round, motion: st.motion, hover: st.hover });
 let q = '';
 function filtered() {
   const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return META.filter((m) => (st.cat === 'All' || m.category === st.cat) && words.every((w) => m.name.includes(w) || m.tags.some((t) => t.startsWith(w)) || m.category.toLowerCase().startsWith(w)));
+  return META.filter((m) => (st.cat === 'All' || m.category === st.cat) && words.every((w) => m.name.includes(w) || m.tags.some((t) => t.startsWith(w)) || (m.keywords || []).some((t) => t.startsWith(w)) || m.category.toLowerCase().startsWith(w)));
 }
 const tile = (m) => `<button type="button" class="tile sway-hover" data-n="${m.name}" aria-label="${m.name}">${L.svg(m.name, opts())}<span>${m.name.replace(/-/g, '-<wbr>')}</span></button>`;
 function renderGrid() {
@@ -448,7 +483,12 @@ function renderGrid() {
     return;
   }
   if (st.cat === 'All' && !q.trim()) $('grid').innerHTML = CATS.map((c) => `<h3>${esc(c)}</h3>` + list.filter((m) => m.category === c).map(tile).join('')).join('');
-  else $('grid').innerHTML = list.map(tile).join('');
+  else $('grid').innerHTML = brandNote(list) + list.map(tile).join('');
+}
+/* A brand name finds the closest generic icons. Sway draws no company logos. */
+function brandNote(list) {
+  const w = q.toLowerCase().trim().split(/\s+/).find((w) => w.length > 2 && list.some((m) => (m.keywords || []).some((k) => k.startsWith(w))) && !META.some((m) => m.name.includes(w) || m.tags.some((t) => t.startsWith(w))));
+  return w ? `<p class="bnote">Sway draws no company logos, so these are the closest generic icons for “${esc(w)}”. For the real logo, use a dedicated brand icon set alongside Sway and follow that company's brand rules.</p>` : '';
 }
 const catSel = Select($('catDD'), { label: '', items: () => [{ v: 'All', t: 'All categories', short: 'All', n: META.length }, { sep: 1 }, ...CATS.map((c) => ({ v: c, t: c, n: META.filter((m) => m.category === c).length }))], value: st.cat, onChange: (v) => { st.cat = v; save(); renderGrid(); scrollTo({ top: Math.min(scrollY, $('v-icons').querySelector('.tools').offsetTop), behavior: 'smooth' }); } });
 const STRIP = ['bell-ring', 'heart', 'send', 'cloud-rain', 'rocket', 'mic', 'shopping-cart'].filter((n) => L.names.includes(n));
@@ -469,12 +509,16 @@ for (const [k, o, f, heavy] of [['stroke', 'oStroke', (v) => v.toFixed(1)], ['sp
   let raf;
   $(k).addEventListener('input', () => { st[k] = +$(k).value; $(o).textContent = f(st[k]); fillRange($(k)); save(); if (heavy) { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderIcons); } else { applyVars(); if (sheetKind === 'icon') renderIconCode(); } });
 }
+const setMotion = (m) => { st.motion = m; save(); syncStyle(); renderIcons(); };
+$('motionSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setMotion(b.dataset.m); });
+const setHover = (h) => { st.hover = h; save(); syncStyle(); renderIcons(); };
+$('hoverSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (b) setHover(b.dataset.h); });
 $('duo').addEventListener('change', () => { st.duo = $('duo').checked; save(); applyVars(); if (sheetKind === 'icon') renderIconCode(); });
-for (const [id, key] of [['swColor', 'color'], ['swAcc', 'accent']]) {
+for (const [id, key] of [['swColor', 'color'], ['swAcc', 'accent'], ['swHover', 'hcolor']]) {
   $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; st[key] = b.dataset.c; save(); syncStyle(); applyVars(); if (sheetKind === 'icon') renderIconCode(); });
   $(id).addEventListener('input', (e) => { if (e.target.type !== 'color') return; st[key] = e.target.value; save(); applyVars(); $(id).querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', 'false')); if (sheetKind === 'icon') renderIconCode(); });
 }
-$('reset').onclick = () => { Object.assign(st, { size: DEF.size, stroke: DEF.stroke, round: DEF.round, speed: DEF.speed, color: DEF.color, accent: DEF.accent, duo: DEF.duo }); save(); syncStyle(); renderIcons(); };
+$('reset').onclick = () => { Object.assign(st, { size: DEF.size, stroke: DEF.stroke, round: DEF.round, speed: DEF.speed, motion: DEF.motion, hover: DEF.hover, hcolor: DEF.hcolor, color: DEF.color, accent: DEF.accent, duo: DEF.duo }); save(); syncStyle(); renderIcons(); };
 
 /* ---------- code blocks ---------- */
 function CodeBox(host, key, tabs, getCode, getHint) {
@@ -495,7 +539,7 @@ function CodeBox(host, key, tabs, getCode, getHint) {
 
 /* ---------- icon sheet ---------- */
 let sheetKind = null, sheetName = null;
-const cssText = [...document.styleSheets].map((s) => { try { return [...s.cssRules].map((r) => r.cssText).join('\n'); } catch (e) { return ''; } }).join('\n');
+const cssText = [...document.styleSheets].map((s) => { try { return [...s.cssRules].map((r) => r.cssText.replace(/\s*\n\s*/g, ' ')).join('\n'); } catch (e) { return ''; } }).join('\n');
 const hex = (v, fb) => /^#/.test(v) ? v : fb;
 function colourStyle(n) {
   const r = [], acc = st.accent === 'off' ? null : hex(st.accent, '#2b5cf0');
@@ -503,35 +547,53 @@ function colourStyle(n) {
   if (st.duo) r.push(`.sway-${n} .sw-f{fill:${acc || hex(st.color, '#1d1d1f')}2e}`);
   return r.join('');
 }
+const hoverHex = () => /color|both/.test(st.hover) && /^#/.test(st.hcolor) ? st.hcolor : '';
 function plainSvg(n, extra) {
-  let s = L.svg(n, { roundness: st.round, stroke: st.stroke, size: 24, color: /^#/.test(st.color) ? st.color : undefined });
+  let s = L.svg(n, { roundness: st.round, stroke: st.stroke, size: 24, color: /^#/.test(st.color) ? st.color : undefined, motion: st.motion, hover: st.hover, hoverColor: hoverHex() || undefined });
   const style = colourStyle(n) + (extra || '');
   return style ? s.replace(/^(<svg[^>]*>)/, `$1<style>${style}</style>`) : s;
 }
+/* Turns a sway.css rule into one for a standalone file: drops the trigger groups after .sway-NAME. */
+function standalone(l, n, rep) {
+  const k = l.search(new RegExp('\\.sway-' + n + '(?![\\w-])')) + n.length + 6; let i = k;
+  while (l[i] === ':') { const p = l.indexOf('(', i); if (p < 0) break; let d = 0, j = p; for (; j < l.length; j++) { if (l[j] === '(') d++; else if (l[j] === ')' && !--d) break; } i = j + 1; }
+  return l.slice(0, k) + rep + l.slice(i);
+}
 function animSvg(n) {
-  const rules = cssText.split('\n').filter((l) => l.includes(`.sway-${n}`) && !l.startsWith('@'));
-  const own = rules.map((l) => l.replace(/:is\([^)]*\)/, ':hover'));
+  const hc = /color|both/.test(st.hover), moving = st.motion === 'loop' || (st.motion === 'hover' && /motion|both/.test(st.hover));
+  const colour = hc ? `.sway-${n}{transition:color .2s ease}.sway-${n}:hover{color:${hex(st.hcolor, '#2b5cf0')}!important}` : '';
+  if (!moving) return plainSvg(n, colour);
+  const loop = st.motion === 'loop', own0 = new RegExp('\\.sway-' + n + '(?![\\w-])');
+  const lines = cssText.split('\n').map((l) => l.startsWith('@media (prefers-reduced-motion: no-preference)') ? l.slice(l.indexOf('{') + 1, l.lastIndexOf('}')).trim() : l);
+  const rules = lines.filter((l) => own0.test(l) && !l.startsWith('@') && (loop || !/:is\(\.sway-loop,/.test(l)));
+  const own = rules.map((l) => standalone(l, n, loop ? '' : ':hover')).concat(loop ? [`.sway-${n} *{animation-iteration-count:infinite!important}`] : []);
   const used = new Set(own.join(' ').match(/sway-[a-z0-9-]+(?= calc)/g) || []);
   const kf = cssText.split('\n').filter((l) => { const m = l.match(/^@keyframes (sway-[a-z0-9-]+)/); return m && used.has(m[1]); });
   const base = `.sway-${n}{--sway-ease:cubic-bezier(.33,1,.68,1);--sway-spring:cubic-bezier(.34,1.56,.64,1)}.sway-${n} *{transform-box:view-box;transform-origin:12px 12px;transition:transform .45s var(--sway-spring)}.sway-${n} [transform]{transform-origin:0 0}@media (prefers-reduced-motion:reduce){.sway-${n} *{animation:none!important}}`;
-  return plainSvg(n, base + own.join('') + kf.join(''));
+  return plainSvg(n, base + own.join('') + kf.join('') + colour);
 }
 const ICON_TABS = [['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['html', 'HTML'], ['wc', 'Web component'], ['svg', 'SVG'], ['anim', 'Animated SVG'], ['url', 'CDN file']];
 function iconCode(n, t) {
-  const r = st.round, s = st.stroke, P = pascal(n), sz = st.size;
-  const jsx = [`size={${sz}}`, s != 1.6 ? `stroke={${s}}` : '', r != 1 ? `roundness={${r}}` : ''].filter(Boolean).join(' ');
-  const vue = [`:size="${sz}"`, s != 1.6 ? `:stroke="${s}"` : '', r != 1 ? `:roundness="${r}"` : ''].filter(Boolean).join(' ');
-  if (t === 'react') return `import 'sway-icons/sway.css';\nimport { ${P} } from 'sway-icons-react';\n\n<button className="sway-hover">\n  <${P} ${jsx} />\n</button>`;
-  if (t === 'vue') return `<script setup>\nimport 'sway-icons/sway.css';\nimport { ${P} } from 'sway-icons-vue';\n<\/script>\n\n<template>\n  <button class="sway-hover"><${P} ${vue} /></button>\n</template>`;
-  if (t === 'svelte') return `<script>\n  import 'sway-icons/sway.css';\n  import { ${P} } from 'sway-icons-svelte';\n<\/script>\n\n<button class="sway-hover"><${P} ${jsx.replace(/[{}]/g, '"')} /></button>`;
-  if (t === 'html') return `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n<button class="sway-hover">\n  <i data-sway="${n}" data-size="${sz}"${s != 1.6 ? ` data-stroke="${s}"` : ''}${r != 1 ? ` data-roundness="${r}"` : ''}></i>\n</button>`;
-  if (t === 'wc') return `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n<sway-icon name="${n}" size="${sz}"${s != 1.6 ? ` stroke="${s}"` : ''}${r != 1 ? ` roundness="${r}"` : ''}></sway-icon>`;
+  const r = st.round, s = st.stroke, P = pascal(n), sz = st.size, mo = st.motion, M = mo === 'hover' ? '' : mo, H = st.hover === 'motion' ? '' : st.hover, HC = hoverHex();
+  const bare = mo === 'loop' && !/color|both/.test(st.hover);
+  const jsx = [`size={${sz}}`, s != 1.6 ? `stroke={${s}}` : '', r != 1 ? `roundness={${r}}` : '', M ? `motion="${M}"` : '', H ? `hover="${H}"` : '', HC ? `hoverColor="${HC}"` : ''].filter(Boolean).join(' ');
+  const vue = [`:size="${sz}"`, s != 1.6 ? `:stroke="${s}"` : '', r != 1 ? `:roundness="${r}"` : '', M ? `motion="${M}"` : '', H ? `hover="${H}"` : '', HC ? `hover-color="${HC}"` : ''].filter(Boolean).join(' ');
+  const attrs = (p) => `${M ? ` ${p}motion="${M}"` : ''}${H ? ` ${p}hover="${H}"` : ''}${HC ? ` ${p}hover-color="${HC}"` : ''}`;
+  const wrap = (open, close, inner, pad) => bare ? inner : `${open}\n${pad}${inner}\n${close}`;
+  if (t === 'react') return `import 'sway-icons/sway.css';\nimport { ${P} } from 'sway-icons-react';\n\n` + wrap('<button className="sway-hover">', '</button>', `<${P} ${jsx} />`, '  ');
+  if (t === 'vue') return `<script setup>\nimport 'sway-icons/sway.css';\nimport { ${P} } from 'sway-icons-vue';\n<\/script>\n\n<template>\n  ${bare ? `<${P} ${vue} />` : `<button class="sway-hover"><${P} ${vue} /></button>`}\n</template>`;
+  if (t === 'svelte') return `<script>\n  import 'sway-icons/sway.css';\n  import { ${P} } from 'sway-icons-svelte';\n<\/script>\n\n` + (bare ? `<${P} ${jsx.replace(/[{}]/g, '"')} />` : `<button class="sway-hover"><${P} ${jsx.replace(/[{}]/g, '"')} /></button>`);
+  if (t === 'html') return `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n` + wrap('<button class="sway-hover">', '</button>', `<i data-sway="${n}" data-size="${sz}"${s != 1.6 ? ` data-stroke="${s}"` : ''}${r != 1 ? ` data-roundness="${r}"` : ''}${attrs('data-')}></i>`, '  ');
+  if (t === 'wc') return `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n<sway-icon name="${n}" size="${sz}"${s != 1.6 ? ` stroke="${s}"` : ''}${r != 1 ? ` roundness="${r}"` : ''}${attrs('')}></sway-icon>`;
   if (t === 'svg') return plainSvg(n);
   if (t === 'anim') return animSvg(n);
   const set = r <= 0.25 ? 'svg-sharp' : r >= 1.75 ? 'svg-soft' : 'svg';
   return `${CDN}/dist/${set}/${n}.svg`;
 }
-const ICON_HINTS = { react: 'Every icon is a named export, so your bundle only keeps the ones you import.', vue: 'Works with Vue 3. Classes and attributes pass through to the SVG.', svelte: 'Works with Svelte 4 and 5.', html: 'sway.js swaps each i tag for its SVG. Put sway-hover on the parent that should trigger the motion.', wc: 'The sway-icon element works in any framework or none.', svg: 'A still SVG with your stroke, corners and colours built in. Add sway.css and the class sway-self to make it move.', anim: 'One file that moves on hover with no stylesheet, ready for Figma, Keynote or a plain img-free page.', url: 'A plain file from the CDN. Files come in three corner sets: sharp, default and soft.' };
+const MOTION_HINT = { hover: '', loop: ' With motion set to loop it plays on repeat, no hover needed.', off: ' With motion set to off it stays still, even inside a sway-hover parent.' };
+const ICON_HINTS = { react: 'Every icon is a named export, so your bundle only keeps the ones you import.', vue: 'Works with Vue 3. Classes and attributes pass through to the svg.', svelte: 'Works with Svelte 4 and 5.', html: 'sway.js swaps each i tag for its SVG. Put sway-hover on the parent that should trigger the motion.', wc: 'The sway-icon element works in any framework or none.', svg: 'A still SVG with your stroke, corners and colours built in. Add sway.css and the class sway-self to make it move.', anim: 'One file that moves on hover with no stylesheet, ready for Figma, Keynote or a plain img-free page.', url: 'A plain file from the CDN. Files come in three corner sets: sharp, default and soft.' };
+const HOVER_HINT = { motion: '', color: ' Hover is set to colour, so it changes colour and does not move.', both: ' Hover is set to both, so it moves and changes colour.', none: ' Hover is set to none, so nothing happens on hover.' };
+const hintFor = (t) => ICON_HINTS[t] + (st.motion === 'hover' || t === 'url' ? '' : t === 'svg' ? ' The class on the svg sets its motion: sway-loop repeats and sway-still never moves.' : t === 'anim' ? (st.motion === 'loop' ? ' Set to loop, so it plays on repeat.' : ' Motion is off, so this is the still SVG.') : MOTION_HINT[st.motion]) + (t === 'url' ? '' : t === 'svg' && st.hover !== 'motion' ? ' The classes sway-hc (hover colour) and sway-calm (no hover motion) set the hover effect.' : HOVER_HINT[st.hover]);
 function renderIconCode() { const h = $('iCode'); if (h && h._draw) h._draw(); }
 function renderIconSheet() {
   const m = META.find((x) => x.name === sheetName); if (!m) return;
@@ -540,8 +602,10 @@ function renderIconSheet() {
   <div class="sizes">${[16, 20, 24, 32].map((z) => `<div class="sway-hover">${L.svg(m.name, { ...opts(), size: z }).replace('class="sway ', `style="--sway-size:${z}px" class="sway `)}${z}</div>`).join('')}</div>
   <div class="acts"><button type="button" class="btn pri" data-act="svg">${ico('copy')}Copy SVG</button><button type="button" class="btn" data-act="dl">${ico('download')}Download</button><button type="button" class="btn" data-act="name">Copy name</button></div>
   ${m.tags.length ? `<div class="tags">${m.tags.map((t) => `<button type="button" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+  <div class="mrow"><span class="lab" style="margin:0">Motion</span><div class="mini" id="iMotion" role="group" aria-label="Motion for this icon">${MOTIONS.map(([v, t, d]) => `<button type="button" data-im="${v}" title="${d}" aria-pressed="${st.motion === v}">${t}</button>`).join('')}</div></div>
+  <div class="mrow" style="margin-top:8px"><span class="lab" style="margin:0">Hover</span><div class="mini" id="iHover" role="group" aria-label="What hover does for this icon">${HOVERS.map(([v, t, d]) => `<button type="button" data-ih="${v}" title="${d}" aria-pressed="${st.hover === v}">${t}</button>`).join('')}</div></div>
   <div class="lab">Use it</div><div class="code" id="iCode"></div>`;
-  $('iCode')._draw = CodeBox($('iCode'), 'icon', ICON_TABS, (t) => iconCode(m.name, t), (t) => ICON_HINTS[t]);
+  $('iCode')._draw = CodeBox($('iCode'), 'icon', ICON_TABS, (t) => iconCode(m.name, t), hintFor);
 }
 function openSheet(kind, name) {
   sheetKind = kind; sheetName = name;
@@ -561,6 +625,10 @@ $('sheet').addEventListener('click', (e) => {
   else if (act === 'name') copy(sheetName, 'Name');
   else if (act === 'dl') { const a2 = document.createElement('a'); a2.href = URL.createObjectURL(new Blob([plainSvg(sheetName)], { type: 'image/svg+xml' })); a2.download = sheetName + '.svg'; document.body.append(a2); a2.click(); a2.remove(); toast('Download started'); }
   else if (act === 'fcopy') copy(a.dataset.v, 'CSS');
+  const im = e.target.closest('[data-im]');
+  if (im) { const sc = $('sheetIn').scrollTop; setMotion(im.dataset.im); $('sheetIn').scrollTop = sc; $('sheetIn').querySelector(`[data-im="${im.dataset.im}"]`).focus(); }
+  const ih = e.target.closest('[data-ih]');
+  if (ih) { const sc = $('sheetIn').scrollTop; setHover(ih.dataset.ih); $('sheetIn').scrollTop = sc; $('sheetIn').querySelector(`[data-ih="${ih.dataset.ih}"]`).focus(); }
   const tag = e.target.closest('[data-tag]');
   if (tag) { $('sheet').close(); $('q').value = tag.dataset.tag; st.cat = 'All'; catSel.set('All'); save(); $('q').dispatchEvent(new Event('input')); }
 });
@@ -573,7 +641,7 @@ const fw = (f) => f.weights.includes(st.fw) ? st.fw : 400;
 function renderFonts() {
   document.querySelectorAll('#fw button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.w === st.fw));
   $('ftClr').hidden = !st.ftext;
-  $('flist').innerHTML = FONTS.map((f) => `<button type="button" class="fcard" data-f="${f.id}"><div class="fh"><b>${esc(f.name)}</b><span>${esc(f.kind)} · ${f.weights.length === 1 ? '1 style' : f.weights.length + ' styles'}</span>${ico('chevron-right').replace('class="sway', 'class="go sway')}</div><div class="sample" style="font-family:${esc(f.stack)};font-weight:${fw(f)};--fs:${st.fsize}px">${esc(fText() || f.sample)}</div>${f.weights.includes(st.fw) ? '' : '<div class="fnote">Available in Regular only.</div>'}</button>`).join('');
+  $('flist').innerHTML = FONTS.map((f) => `<button type="button" class="fcard" data-f="${f.id}"><div class="fh"><b>${esc(f.name)}</b><span>${esc(f.kind)} · ${f.weights.length === 1 ? '1 style' : f.weights.length + ' styles'}</span>${ico('chevron-right').replace('class="sway', 'class="go sway')}</div><div class="sample" style="font-family:${esc(f.stack)};font-weight:${fw(f)};--fs:${st.fsize}px">${esc(fText() || f.sample)}</div>${f.weights.includes(st.fw) ? '' : '<div class="fnote">Regular only, so it shows in Regular.</div>'}</button>`).join('');
 }
 $('ft').value = st.ftext;
 $('ft').addEventListener('input', () => { st.ftext = $('ft').value; save(); renderFonts(); });
@@ -590,7 +658,7 @@ function fontCode(f, t) {
   if (t === 'css') return `font-family: ${f.stack};\nfont-weight: ${w};`;
   return f.weights.map((x) => `@font-face {\n  font-family: "${f.name}";\n  src: url("${CDN}/packages/fonts/woff2/${f.file}-${x === 700 ? 'Bold' : 'Regular'}.woff2") format("woff2");\n  font-weight: ${x};\n  font-display: swap;\n}`).join('\n');
 }
-const FONT_HINTS = { link: 'Paste the link in the <head> of your page. It loads only this family.', import: 'Put this at the top of your stylesheet.', npm: 'Bundlers pick up the font files from the package.', css: 'Use this once the family is loaded.', face: 'For self-hosting, or to load just the weights you use.' };
+const FONT_HINTS = { link: 'Paste the link in your head. It loads only this family.', import: 'Put this at the top of your stylesheet.', npm: 'Bundlers pick up the font files from the package.', css: 'Use this once the family is loaded.', face: 'For self-hosting, or to load just the weights you use.' };
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?\'"“”‘’-–—()[]{}/&@#%$€£₹*+=×<>•…°©';
 function renderFontSheet() {
   const f = FONTS.find((x) => x.id === sheetName); if (!f) return;
@@ -609,9 +677,11 @@ function renderFontSheet() {
 
 /* ---------- get started ---------- */
 const USE = {
-  icons: { lede: 'Load Sway from the CDN, or install the package for your framework. Icons stay still until you hover over the element marked sway-hover.', tabs: [['cdn', 'CDN'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['js', 'JavaScript'], ['sprite', 'SVG sprite']],
+  icons: { lede: 'Load Sway from the CDN, or install the package for your framework. Icons move when you hover the element marked sway-hover. The motion setting makes any one icon loop or stay still, and the hover setting picks motion, a colour change, both or nothing.', tabs: [['cdn', 'CDN'], ['motion', 'Motion'], ['hover', 'Hover colour'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['js', 'JavaScript'], ['sprite', 'SVG sprite']],
     code: (t) => ({
       cdn: `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n<button class="sway-hover">\n  <i data-sway="bell-ring"></i> Notifications\n</button>\n\n<sway-icon name="rocket" size="28"></sway-icon>`,
+      hover: `<!-- colour change only, no motion -->\n<button class="sway-hover"><i data-sway="heart" data-hover="color" data-hover-color="#e5484d"></i> Like</button>\n<Heart hover="color" hoverColor="#e5484d" />   {/* React, Vue, Svelte */}\n\n<!-- motion and colour together, with a slower fade -->\n<sway-icon name="bell" hover="both" hover-color="#2b5cf0" transition="300"></sway-icon>\n\n<!-- nothing on hover -->\n<Settings hover="none" />\n\n/* theme from CSS, for icons with the class sway-hc (or inside a parent with it) */\n.nav {\n  --sway-hover-color: #2b5cf0;\n  --sway-hover-accent: #f5a524;\n  --sway-hover-fill: #2b5cf022;\n  --sway-transition: .3s ease;\n}`,
+      motion: `<!-- hover (default): moves when its sway-hover parent is hovered -->\n<button class="sway-hover"><i data-sway="bell-ring"></i> Alerts</button>\n\n<!-- loop: plays on repeat, no hover needed -->\n<i data-sway="loader" data-motion="loop"></i>\n<sway-icon name="radio" motion="loop"></sway-icon>\n<BellRing motion="loop" />            {/* React, Vue, Svelte */}\n\n<!-- off: stays still, even inside a sway-hover parent -->\n<button class="sway-hover"><i data-sway="heart" data-motion="off"></i> Like</button>\n\n<!-- plain SVG: add the class yourself -->\n<svg class="sway sway-rocket sway-loop">…</svg>   <!-- or sway-still -->\n\n/* slow a loop down: 2 means half speed */\n.sway-loop { --sway-speed: 2; }`,
       react: `npm i sway-icons sway-icons-react\n\nimport 'sway-icons/sway.css';\nimport { BellRing } from 'sway-icons-react';\n\n<button className="sway-hover">\n  <BellRing size={20} stroke={1.8} roundness={1.5} />\n</button>`,
       vue: `npm i sway-icons sway-icons-vue\n\nimport 'sway-icons/sway.css';\nimport { BellRing } from 'sway-icons-vue';\n\n<BellRing :size="20" class="sway-self" />`,
       svelte: `npm i sway-icons sway-icons-svelte\n\nimport 'sway-icons/sway.css';\nimport { BellRing } from 'sway-icons-svelte';\n\n<BellRing size={20} class="sway-self" />`,

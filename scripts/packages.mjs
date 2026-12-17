@@ -41,6 +41,15 @@ export interface SwayOptions {
   /** Accessible name. Without it the icon is aria-hidden. */ title?: string;
   /** Extra classes on the <svg>. */ className?: string;
   /** CSS colour for the icon (sets color, so the accent still works). */ color?: string;
+  /** Motion: 'hover' (default, moves on hover or focus), 'loop' (moves all the time) or 'off'. */ motion?: 'hover' | 'loop' | 'off';
+  /** What hover or focus does: 'motion' (default), 'color' (colour change, no motion), 'both' or 'none'. */ hover?: 'motion' | 'color' | 'both' | 'none';
+  /** Accent colour (sets --sway-accent). */ accent?: string;
+  /** Two-tone fill colour (sets --sway-fill). */ fill?: string;
+  /** Icon colour on hover or focus (sets --sway-hover-color). Turns on hover colour. */ hoverColor?: string;
+  /** Accent colour on hover or focus (sets --sway-hover-accent). */ hoverAccent?: string;
+  /** Fill colour on hover or focus (sets --sway-hover-fill). */ hoverFill?: string;
+  /** Colour transition, as CSS ('.3s ease') or a number of milliseconds (sets --sway-transition). */ transition?: string | number;
+  /** Motion speed factor: 2 is half as fast (sets --sway-speed). */ speed?: number | string;
 }
 export interface SwayIconData { n: string; s: unknown[] }
 export interface SwayNode { tag: string; a: Record<string, string | number | null | undefined>; c?: SwayNode[]; text?: string }
@@ -73,11 +82,14 @@ function el(node, key) {
   for (const [k, v] of Object.entries(node.a || {})) if (v != null && v !== '') props[prop(k)] = v;
   return createElement(node.tag, props, node.text != null ? node.text : (node.c || []).map((c, i) => el(c, i)));
 }
-export function render(icon, { size, stroke, roundness, title, className, color, ...rest }, ref) {
-  const t = swayTree(icon, { size, stroke, roundness, title, className, color });
+export function render(icon, { size, stroke, roundness, title, className, color, motion, hover, accent, fill, hoverColor, hoverAccent, hoverFill, transition, speed, style, ...rest }, ref) {
+  const t = swayTree(icon, { size, stroke, roundness, title, className, color, motion, hover, accent, fill, hoverColor, hoverAccent, hoverFill, transition, speed });
   const a = {};
   for (const [k, v] of Object.entries(t.a)) if (v != null && v !== '') a[prop(k)] = v;
-  if (a.style && typeof a.style === 'string') a.style = { color: a.style.replace(/^color:/, '') };
+  const css = {};
+  if (typeof a.style === 'string') for (const p of a.style.split(';')) { const i = p.indexOf(':'); if (i > 0) css[p.slice(0, i)] = p.slice(i + 1); }
+  delete a.style;
+  if (Object.keys(css).length || style) a.style = { ...css, ...style };
   return createElement('svg', { ...a, ...rest, ref }, (t.c || []).map((c, i) => el(c, i)));
 }
 export function createSwayIcon(displayName, icon) {
@@ -99,12 +111,21 @@ export const SwayIcon = forwardRef(function SwayIcon({ name, ...props }, ref) {
 });
 `);
 const reactProps = `import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
-export interface SwayIconProps extends Omit<SVGProps<SVGSVGElement>, 'stroke' | 'ref'> {
+export interface SwayIconProps extends Omit<SVGProps<SVGSVGElement>, 'stroke' | 'ref' | 'fill'> {
   /** Width and height in pixels. Default 24. */ size?: number | string;
   /** Stroke width in 24-grid units. Default 1.6. */ stroke?: number | string;
   /** Corner roundness: 0 sharp, 1 default, 2 extra soft. */ roundness?: number | string;
   /** Accessible name. Without it the icon is aria-hidden. */ title?: string;
   color?: string;
+  /** Motion: 'hover' (default, moves on hover or focus), 'loop' (moves all the time) or 'off'. */ motion?: 'hover' | 'loop' | 'off';
+  /** What hover or focus does: 'motion' (default), 'color' (colour change, no motion), 'both' or 'none'. */ hover?: 'motion' | 'color' | 'both' | 'none';
+  /** Accent colour (sets --sway-accent). */ accent?: string;
+  /** Two-tone fill colour (sets --sway-fill). */ fill?: string;
+  /** Icon colour on hover or focus (sets --sway-hover-color). Turns on hover colour. */ hoverColor?: string;
+  /** Accent colour on hover or focus (sets --sway-hover-accent). */ hoverAccent?: string;
+  /** Fill colour on hover or focus (sets --sway-hover-fill). */ hoverFill?: string;
+  /** Colour transition, as CSS ('.3s ease') or a number of milliseconds (sets --sway-transition). */ transition?: string | number;
+  /** Motion speed factor: 2 is half as fast (sets --sway-speed). */ speed?: number | string;
 }
 export type SwayIconComponent = ForwardRefExoticComponent<SwayIconProps & RefAttributes<SVGSVGElement>>;
 `;
@@ -124,16 +145,19 @@ function vnode(node, key) {
   for (const [k, v] of Object.entries(node.a || {})) if (v != null && v !== '') a[k] = v;
   return h(node.tag, a, node.text != null ? node.text : (node.c || []).map((c, i) => vnode(c, i)));
 }
-const props = { size: [Number, String], stroke: [Number, String], roundness: [Number, String], title: String, color: String };
+const props = { size: [Number, String], stroke: [Number, String], roundness: [Number, String], title: String, color: String, motion: String,
+  hover: String, accent: String, fill: String, hoverColor: String, hoverAccent: String, hoverFill: String, transition: [String, Number], speed: [Number, String] };
+const keys = Object.keys(props);
 export function createSwayIcon(name, icon) {
   return defineComponent({
     name, props, inheritAttrs: false,
     setup(p, { attrs }) {
       return () => {
-        const t = swayTree(icon, { size: p.size, stroke: p.stroke, roundness: p.roundness, title: p.title, color: p.color });
+        const o = {}; for (const k of keys) o[k] = p[k];
+        const t = swayTree(icon, o);
         const a = {};
         for (const [k, v] of Object.entries(t.a)) if (v != null && v !== '') a[k] = v;
-        return h('svg', { ...a, ...attrs, class: [a.class, attrs.class] }, (t.c || []).map((c, i) => vnode(c, i)));
+        return h('svg', { ...a, ...attrs, class: [a.class, attrs.class], style: [a.style, attrs.style] }, (t.c || []).map((c, i) => vnode(c, i)));
       };
     },
   });
@@ -143,7 +167,7 @@ w(path.join(vueDir, 'dist/index.mjs'), head('sway-icons-vue') + `import { create
   icons.map((ic, k) => `import _${k} from 'sway-icons/icons/${ic.n}';`).join('\n') + '\n' +
   icons.map((ic, k) => `export const ${pascal(ic.n)} = /*#__PURE__*/ createSwayIcon('${pascal(ic.n)}', _${k});`).join('\n') + `\nexport { createSwayIcon };\n`);
 w(path.join(vueDir, 'dist/index.d.ts'), `import type { DefineComponent } from 'vue';
-export interface SwayIconProps { size?: number | string; stroke?: number | string; roundness?: number | string; title?: string; color?: string }
+export interface SwayIconProps { size?: number | string; stroke?: number | string; roundness?: number | string; title?: string; color?: string; motion?: 'hover' | 'loop' | 'off'; hover?: 'motion' | 'color' | 'both' | 'none'; accent?: string; fill?: string; hoverColor?: string; hoverAccent?: string; hoverFill?: string; transition?: string | number; speed?: number | string }
 export type SwayIconComponent = DefineComponent<SwayIconProps>;
 export declare function createSwayIcon(name: string, icon: import('sway-icons').SwayIconData): SwayIconComponent;
 ` + icons.map((ic) => `export declare const ${pascal(ic.n)}: SwayIconComponent;`).join('\n') + '\n');
@@ -159,9 +183,18 @@ w(path.join(svDir, 'dist/Icon.svelte'), `<script>
   export let roundness = undefined;
   export let title = undefined;
   export let color = undefined;
+  export let motion = undefined;
+  export let hover = undefined;
+  export let accent = undefined;
+  export let fill = undefined;
+  export let hoverColor = undefined;
+  export let hoverAccent = undefined;
+  export let hoverFill = undefined;
+  export let transition = undefined;
+  export let speed = undefined;
   let klass = '';
   export { klass as class };
-  $: html = icon ? swaySvg(icon, { size, stroke, roundness, title, color, className: klass }) : '';
+  $: html = icon ? swaySvg(icon, { size, stroke, roundness, title, color, motion, hover, accent, fill, hoverColor, hoverAccent, hoverFill, transition, speed, className: klass }) : '';
 </script>
 
 {@html html}
@@ -174,7 +207,7 @@ for (const ic of icons) {
 clean(path.join(svDir, 'dist/icons'), svKeep);
 w(path.join(svDir, 'dist/index.js'), head('sway-icons-svelte') + `export { default as Icon } from './Icon.svelte';\n` + icons.map((ic) => `export { default as ${pascal(ic.n)} } from './icons/${pascal(ic.n)}.svelte';`).join('\n') + '\n');
 w(path.join(svDir, 'dist/index.d.ts'), `import { SvelteComponent } from 'svelte';
-export interface SwayIconProps { size?: number | string; stroke?: number | string; roundness?: number | string; title?: string; color?: string; class?: string }
+export interface SwayIconProps { size?: number | string; stroke?: number | string; roundness?: number | string; title?: string; color?: string; motion?: 'hover' | 'loop' | 'off'; hover?: 'motion' | 'color' | 'both' | 'none'; accent?: string; fill?: string; hoverColor?: string; hoverAccent?: string; hoverFill?: string; transition?: string | number; speed?: number | string; class?: string }
 export declare class Icon extends SvelteComponent<SwayIconProps & { icon: import('sway-icons').SwayIconData }> {}
 ` + icons.map((ic) => `export declare class ${pascal(ic.n)} extends SvelteComponent<SwayIconProps> {}`).join('\n') + '\n');
 
@@ -193,7 +226,7 @@ pj(svDir, { name: 'sway-icons-svelte', description: 'Sway Icons as Svelte compon
   svelte: './dist/index.js', types: './dist/index.d.ts',
   exports: { '.': { types: './dist/index.d.ts', svelte: './dist/index.js', default: './dist/index.js' } },
   files: ['dist', 'README.md'], dependencies: { 'sway-icons': '^' + V }, peerDependencies: { svelte: '>=4' }, keywords: ['icons', 'svelte', 'svg', 'animated', 'sway-icons'] });
-const readme = (name, fw, install, use) => `# ${name}\n\n[Sway Icons](https://sway.kognare.com) for ${fw}: ${icons.length} animated line icons. Each one moves on hover, and you can set the stroke, colours and corner roundness.\n\n\`\`\`sh\n${install}\n\`\`\`\n\n${use}\n\nThe motion lives in one stylesheet from the core package: import \`sway-icons/sway.css\` once. Put the class \`sway-hover\` on a button or link to animate its icon when it is pointed at or focused, or \`sway-self\` on the icon itself.\n\nProps: \`size\` (px, default 24), \`stroke\` (default 1.6), \`roundness\` (0 sharp, 1 default, 2 soft), \`title\` (accessible name), \`color\`. Set the accent with the CSS variable \`--sway-accent\` and the two-tone fill with \`--sway-fill\`.\n\nUnused icons are left out of your bundle.\n\nMIT licence.\n`;
+const readme = (name, fw, install, use) => `# ${name}\n\n[Sway Icons](https://sway.kognare.com) for ${fw}: ${icons.length} animated line icons. Each one moves on hover, and you can set the stroke, colours and corner roundness.\n\n\`\`\`sh\n${install}\n\`\`\`\n\n${use}\n\nThe motion lives in one stylesheet from the core package: import \`sway-icons/sway.css\` once. Put the class \`sway-hover\` on a button or link to animate its icon when it is pointed at or focused, or \`sway-self\` on the icon itself.\n\nProps: \`size\` (px, default 24), \`stroke\` (default 1.6), \`roundness\` (0 sharp, 1 default, 2 soft), \`title\` (accessible name), \`color\`, \`accent\`, \`fill\` (two-tone fill), and \`motion\`: \`\"hover\"\` (default), \`\"loop\"\` to play the motion all the time, or \`\"off\"\` to keep the icon still.\n\nHover effect: \`hover\` picks what pointing at or focusing the icon does: \`\"motion\"\` (default), \`\"color\"\` (colour change, no motion), \`\"both\"\` or \`\"none\"\`. Set the hover colours with \`hoverColor\`, \`hoverAccent\` and \`hoverFill\` (any one of them turns on \`\"both\"\`), and the colour fade with \`transition\` (for example \`\".3s ease\"\` or \`300\`). Each prop sets a CSS variable (\`--sway-accent\`, \`--sway-fill\`, \`--sway-hover-color\`, \`--sway-hover-accent\`, \`--sway-hover-fill\`, \`--sway-transition\`), so you can also theme from CSS.\n\nUnused icons are left out of your bundle.\n\nMIT licence.\n`;
 w(path.join(reactDir, 'README.md'), readme('sway-icons-react', 'React', 'npm install sway-icons sway-icons-react', "```jsx\nimport 'sway-icons/sway.css';\nimport { Search, Trash } from 'sway-icons-react';\n\n<button className=\"sway-hover\"><Trash size={20} /> Delete</button>\n<Search roundness={0} stroke={2} color=\"#2557e8\" />\n```\n\nBy name, when the name comes from data (this loads every icon):\n\n```jsx\nimport { SwayIcon } from 'sway-icons-react/dynamic';\n<SwayIcon name=\"search\" />\n```"));
 w(path.join(vueDir, 'README.md'), readme('sway-icons-vue', 'Vue 3', 'npm install sway-icons sway-icons-vue', "```vue\n<script setup>\nimport 'sway-icons/sway.css';\nimport { Search, Trash } from 'sway-icons-vue';\n</script>\n\n<template>\n  <button class=\"sway-hover\"><Trash :size=\"20\" /> Delete</button>\n</template>\n```"));
 w(path.join(svDir, 'README.md'), readme('sway-icons-svelte', 'Svelte 4 and 5', 'npm install sway-icons sway-icons-svelte', "```svelte\n<script>\n  import 'sway-icons/sway.css';\n  import { Search, Trash } from 'sway-icons-svelte';\n</script>\n\n<button class=\"sway-hover\"><Trash size={20} /> Delete</button>\n```\n\nOr pass icon data to the generic component:\n\n```svelte\n<script>\n  import { Icon } from 'sway-icons-svelte';\n  import { Search } from 'sway-icons/icons';\n</script>\n<Icon icon={Search} />\n```"));

@@ -52,6 +52,15 @@ export async function loadIcons() {
       all.push({ n: ic.n, c: mod.category, t: ic.t || '', s, m, o: ic.o || {} });
     }
   }
+  // Company and product names as search words on generic icons (no logos are drawn).
+  const kw = (await import(pathToFileURL(path.join(dir, 'keywords.mjs')).href)).default;
+  const byName = new Map(all.map((ic) => [ic.n, ic]));
+  for (const [n, words] of Object.entries(kw)) {
+    const ic = byName.get(n); if (!ic) throw new Error('keywords.mjs names an unknown icon: ' + n);
+    if (/\b(logo|brand)\b/.test(n)) throw new Error('Icon names stay generic: ' + n);
+    const have = new Set(String(ic.t).split(/[\s,]+/).filter(Boolean));
+    ic.k = [...new Set(words.toLowerCase().split(/\s+/).filter((w) => w && !have.has(w)))];
+  }
   return all;
 }
 function markFill(shapes) {
@@ -77,11 +86,17 @@ async function main() {
   let css = fs.readFileSync(path.join(ROOT, 'src/core/motion.css'), 'utf8') + '\n/* Per-icon motion */\n';
   for (const ic of icons) {
     for (const [sel0, o] of Object.entries(ic.o)) { const sel = px(sel0); css += `.sway-${ic.n} ${sel}{transform-origin:${o.split(/\s+/).map((v) => v + 'px').join(' ')}}\n`; }
-    for (const [sel1, spec] of ic.m) { const sel = (sel1[0] === '!' ? '!' : '') + px(sel1.replace(/^!/, '')); css += sel[0] === '!' ? `.sway-${ic.n} ${sel.slice(1)}{${motionCss(spec)}}\n` : `.sway-${ic.n}:is(.sway-self:hover,.sway-run,.sway-hover:hover *,.sway-hover:focus-visible *) ${sel}{${motionCss(spec)}}\n`; }
+    for (const [sel1, spec] of ic.m) { const sel = (sel1[0] === '!' ? '!' : '') + px(sel1.replace(/^!/, '')); const body = motionCss(spec);
+      const trig = `.sway-${ic.n}:is(.sway-run,.sway-loop,.sway-loop *,:not(.sway-calm,.sway-calm *):is(.sway-self:hover,.sway-hover:hover *,.sway-hover:focus-visible *)):not(.sway-still,.sway-still *) ${sel}{${body}}`;
+      // A hover state that is a transform (not an animation) only applies when the system allows motion.
+      css += sel[0] === '!' ? `.sway-${ic.n} ${sel.slice(1)}{${body}}\n` : /^transform:/.test(body) ? `@media (prefers-reduced-motion: no-preference) { ${trig} }\n` : trig + '\n';
+      // A hover state (a transform, not an animation) gets a back-and-forth animation when looping.
+      const tf = sel[0] !== '!' && body.match(/^transform:(.+)$/);
+      if (tf) css += `.sway-${ic.n}:is(.sway-loop,.sway-loop *) ${sel}{--sway-to:${tf[1]};animation:sway-to calc(1.1s * var(--sway-speed,1)) ease-in-out infinite}\n`; }
   }
   css += `\n/* Less motion for people who ask their system for it, and inside .sway-still */
-@media (prefers-reduced-motion: reduce) { .sway, .sway * { animation: none !important; transition: none !important; } }
-.sway-still .sway, .sway-still .sway *, .sway.sway-still, .sway.sway-still * { animation: none !important; transition: none !important; }\n`;
+@media (prefers-reduced-motion: reduce) { .sway, .sway * { animation: none !important; transition: color var(--sway-transition, .2s ease), fill var(--sway-transition, .2s ease) !important; } }
+.sway-still .sway, .sway-still .sway *, .sway.sway-still, .sway.sway-still * { animation: none !important; }\n`;
   fs.writeFileSync(path.join(DIST, 'sway.css'), css);
   // Runtime JS (UMD), ESM and React
   const render = fs.readFileSync(path.join(ROOT, 'src/core/render.js'), 'utf8').replace(/^export .*$/m, '');
@@ -92,7 +107,10 @@ function icon(n) { return DATA[n] ? { n: n, s: DATA[n] } : null; }
 function svg(n, o) { var ic = icon(n); return ic ? swaySvg(ic, o) : ''; }
 function tree(n, o) { var ic = icon(n); return ic ? swayTree(ic, o) : null; }
 function opts(el) { var g = function (a) { var v = el.getAttribute(a); return v == null || v === '' ? undefined : v; };
-  return { size: g('size') || g('data-size'), stroke: g('stroke') || g('data-stroke'), roundness: g('roundness') != null ? g('roundness') : g('data-roundness'), title: g('label') || g('data-label'), className: el.getAttribute('class') || '' }; }
+  return { size: g('size') || g('data-size'), stroke: g('stroke') || g('data-stroke'), roundness: g('roundness') != null ? g('roundness') : g('data-roundness'), title: g('label') || g('data-label'), motion: g('motion') || g('data-motion'),
+    hover: g('hover') || g('data-hover'), accent: g('accent') || g('data-accent'), fill: g('fill') || g('data-fill'), color: g('color') || g('data-color'),
+    hoverColor: g('hover-color') || g('data-hover-color'), hoverAccent: g('hover-accent') || g('data-hover-accent'), hoverFill: g('hover-fill') || g('data-hover-fill'),
+    transition: g('transition') || g('data-transition'), speed: g('speed') || g('data-speed'), className: el.getAttribute('class') || '' }; }
 function replace(root) { (root || document).querySelectorAll('i[data-sway]').forEach(function (el) {
   var t = document.createElement('template'); t.innerHTML = svg(el.getAttribute('data-sway'), opts(el)); if (t.content.firstChild) el.replaceWith(t.content.firstChild); }); }
 function play(el) { var s = el && (el.matches && el.matches('svg.sway') ? el : el.querySelector('svg.sway')); if (!s) return;
@@ -101,7 +119,7 @@ function define(tag) {
   if (typeof customElements === 'undefined' || customElements.get(tag || 'sway-icon')) return;
   var C = function () { return Reflect.construct(HTMLElement, [], C); };
   C.prototype = Object.create(HTMLElement.prototype); C.prototype.constructor = C; Object.setPrototypeOf(C, HTMLElement);
-  C.observedAttributes = ['name', 'size', 'stroke', 'roundness', 'label'];
+  C.observedAttributes = ['name', 'size', 'stroke', 'roundness', 'label', 'motion', 'hover', 'color', 'accent', 'fill', 'hover-color', 'hover-accent', 'hover-fill', 'transition', 'speed'];
   C.prototype.connectedCallback = C.prototype.attributeChangedCallback = function () {
     var o = opts(this); o.className = ''; this.innerHTML = svg(this.getAttribute('name'), o);
     this.style.display = this.style.display || 'inline-flex'; };
@@ -109,7 +127,7 @@ function define(tag) {
 }
 var API = { version: ${JSON.stringify(pkg.version)}, names: Object.keys(DATA), icon: icon, svg: svg, tree: tree, toString: swayString, replace: replace, play: play, define: define };
 `;
-  fs.writeFileSync(path.join(DIST, 'sway.js'), `/*! ${pkg.name} v${pkg.version} · MIT · Sway.svg(name, {size, stroke, roundness, title}) · Sway.replace() for <i data-sway="name"> · Sway.define() for <sway-icon name="..."> */
+  fs.writeFileSync(path.join(DIST, 'sway.js'), `/*! ${pkg.name} v${pkg.version} · MIT · Sway.svg(name, {size, stroke, roundness, title, motion, hover, color, accent, fill, hoverColor, hoverAccent, hoverFill, transition}) · Sway.replace() for <i data-sway="name"> · Sway.define() for <sway-icon name="..."> */
 (function (g) {${render}${api}
 g.Sway = API; if (typeof module === 'object' && module.exports) module.exports = API;
 if (typeof document !== 'undefined' && document.currentScript && document.currentScript.hasAttribute('data-auto')) { define(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { replace(); }); else replace(); }
@@ -125,7 +143,7 @@ export default API;
   // Sprite, metadata
   fs.writeFileSync(path.join(DIST, 'sprite.svg'), `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${icons.map((ic) => swaySvg(ic).replace(/^<svg[^>]*>/, `<symbol id="sway-${ic.n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">`).replace(/<\/svg>$/, '</symbol>')).join('\n')}\n</svg>\n`);
   const cats = [...new Set(icons.map((ic) => ic.c))];
-  fs.writeFileSync(path.join(DIST, 'icons.json'), JSON.stringify(icons.map((ic) => ({ name: ic.n, category: ic.c, tags: ic.t.split(/\s+/).filter(Boolean) }))));
+  fs.writeFileSync(path.join(DIST, 'icons.json'), JSON.stringify(icons.map((ic) => ({ name: ic.n, category: ic.c, tags: ic.t.split(/\s+/).filter(Boolean), ...(ic.k && ic.k.length ? { keywords: ic.k } : {}) }))));
   console.log(`${icons.length} icons in ${cats.length} categories: ` + cats.map((c) => `${c} ${icons.filter((x) => x.c === c).length}`).join(', '));
   console.log('css', (css.length / 1024).toFixed(0) + 'KB', 'js', (fs.statSync(path.join(DIST, 'sway.js')).size / 1024).toFixed(0) + 'KB');
 }

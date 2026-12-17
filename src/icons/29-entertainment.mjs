@@ -1,0 +1,30 @@
+import { P, R, C, L, Z, D, E, K, i, polar, f } from './_h.mjs';
+export const category = 'Film & entertainment';
+// A five-petal blossom: each petal is a rounded teardrop with a small notch at its tip.
+const petal = (deg) => {
+  const tip = polar(8.75, deg), l = polar(6.6, deg - 24), r = polar(6.6, deg + 24), nl = polar(7.6, deg - 6), nr = polar(7.6, deg + 6), base = polar(2.1, deg);
+  const cl = polar(4.4, deg - 25), cr = polar(4.4, deg + 25);
+  return `M${base[0]} ${base[1]}Q${cl[0]} ${cl[1]} ${l[0]} ${l[1]}Q${polar(8.2, deg - 16).join(' ')} ${nl[0]} ${nl[1]}L${polar(7.35, deg).join(' ')}L${nr[0]} ${nr[1]}Q${polar(8.2, deg + 16).join(' ')} ${r[0]} ${r[1]}Q${cr[0]} ${cr[1]} ${base[0]} ${base[1]}Z`;
+};
+export default [
+  i('film-reel', 'movie cinema reel roll projector', [C(12, 12, 8.5), K('h', [D(12, 12, 1, 'acc'), ...[0, 72, 144, 216, 288].map((d) => { const [x, y] = polar(4.4, d - 90); return C(x, y, 1.75); })]), L('12 20.5, 21 20.5')], [['.h', 'spin']]),
+  i('popcorn', 'movie snack cinema theater food', [Z('5 10.25, 19 10.25, 17.25 20.75, 6.75 20.75', '', 1), L('9.6 10.25, 10.25 20.75', 'acc'), L('14.4 10.25, 13.75 20.75', 'acc'), K('top', [P('M5.25 10.25a2.5 2.5 0 0 1 1.6-4.1 2.75 2.75 0 0 1 4.7-2.15 2.75 2.75 0 0 1 4.55 1.05 2.5 2.5 0 0 1 2.65 5.2')])], [['.top', 'hop']], { '.top': '12 10.25' }),
+  i('movie-camera', 'film shoot record cinema director', [R(3, 10.75, 12, 8.5, 2), K('r1', [C(6.5, 7, 2.75), L('6.5 7, 6.5 5.5')]), K('r2', [C(12.25, 7, 2.75), L('12.25 7, 12.25 5.5')]), Z('15 13.75, 20.75 11, 20.75 19, 15 16.25', 'acc', 1)], [['.r1', 'spin'], ['.r2', 'spin .08']], { '.r1': '6.5 7', '.r2': '12.25 7' }),
+  i('masks', 'theater drama comedy tragedy acting stage', [K('m1', [P('M3.25 4.75c2.75 1 5.75 1 8.5 0v5.75a4.25 4.25 0 0 1-8.5 0z'), L('5.5 8, 6.75 8'), L('8.25 8, 9.5 8'), P('M5.75 11a2 2 0 0 0 3.5 0')]), K('m2 acc', [P('M12.25 9.25c2.75 1 5.75 1 8.5 0V15a4.25 4.25 0 0 1-8.5 0z'), L('14.5 12.5, 15.75 12.5'), L('17.25 12.5, 18.5 12.5'), P('M14.75 16.75a2 2 0 0 1 3.5 0')])], [['.m1', 'tilt'], ['.m2', 'tilt .12']], { '.m1': '7.5 15', '.m2': '16.5 19.5' }),
+  i('director-chair', 'film set cinema seat director', [K('a', [L('6.5 3.5, 6.5 12.5'), L('17.5 3.5, 17.5 12.5'), R(6.5, 4.5, 11, 4, 1, 'acc'), L('4.5 12.5, 19.5 12.5'), L('7.25 12.5, 16.75 20.5'), L('16.75 12.5, 7.25 20.5'), L('5.5 20.5, 8.75 20.5'), L('15.25 20.5, 18.5 20.5')])], [['.a', 'hop']], { '.a': '12 20.5' }),
+  i('spotlight', 'stage light show highlight theater', [R(9, 2.75, 6, 4.5, 1.5), K('bm', [L('9.5 7.25, 5.25 18'), L('14.5 7.25, 18.75 18')]), E(12, 19.25, 7, 1.75, 'fl acc')], [['.bm', 'flash'], ['.fl', 'pop .1']], { '.bm': '12 12', '.fl': '12 19.25' }),
+  i('tv-retro', 'television vintage broadcast watch show', [R(3, 7.25, 18, 13, 2.5), K('an', [L('8.5 3, 12 7.25, 15.5 3', '', .4)]), R(5.5, 9.75, 10, 8, 1.5), D(18.25, 11.25, 1), D(18.25, 14.75, 1, 'acc')], [['.an', 'wiggle']], { '.an': '12 7.25' }),
+  i('remote', 'tv control channel streaming', [R(8, 2.75, 8, 18.5, 3), C(12, 8, 2, 'b acc'), D(10.25, 13, .85), D(13.75, 13, .85), D(10.25, 16.25, .85), D(13.75, 16.25, .85)], [['.b', 'pop']], { '.b': '12 8' }),
+  i('headset', 'gaming headphones mic stream call support', [P('M4.75 14v-2a7.25 7.25 0 0 1 14.5 0v2'), R(3, 13, 4, 6, 1.5), R(17, 13, 4, 6, 1.5), K('m acc', [P('M19 19a3.25 3.25 0 0 1-3.25 2.25H14.5')])], [['.m', 'nudgel']]),
+  i('glasses-3d', '3d movie cinema stereo', [R(2.75, 9.25, 8, 6.25, 2), R(13.25, 9.25, 8, 6.25, 2, 'acc'), P('M10.75 11.5a1.25 1.25 0 0 1 2.5 0')], [['.acc', 'flash']], { '.acc': '17.25 12.4' }),
+  i('mic-vocal', 'karaoke sing concert stage singer', [K('a', [C(15.25, 8.75, 4.5), P('M12.4 12.25 4.75 19.9a1.15 1.15 0 0 0 1.6 1.6L14 13.85'), L('12.15 5.6, 18.4 11.85', 'acc')])], [['.a', 'swing']], { '.a': '5.5 20.75' }),
+  i('piano', 'keys keyboard music instrument play', [R(3, 4.75, 18, 14.5, 2.25), P('M9 12.75v6.5M15 12.75v6.5'), R(7.5, 4.75, 3, 8, .75, 'k1'), R(13.5, 4.75, 3, 8, .75, 'k2 acc')], [['.k1', 'nudgedown'], ['.k2', 'nudgedown .12']]),
+  i('curtains', 'theater stage show premiere opening', [L('2.75 4, 21.25 4'), L('2.75 20, 21.25 20'), P('M4 4v16c2.5-1 4.25-4 4.75-8.25C9.1 8.75 8.75 6 7.5 4', 'cl acc'), P('M20 4v16c-2.5-1-4.25-4-4.75-8.25C14.9 8.75 15.25 6 16.5 4', 'cr acc')], [['.cl', 'transform:translateX(-1.5px) scaleX(.85)'], ['.cr', 'transform:translateX(1.5px) scaleX(.85)']], { '.cl': '4 12', '.cr': '20 12' }),
+  i('shout', 'manga comic bang exclaim loud anime pow', [K('a', [Z(Array.from({ length: 22 }, (_, k) => polar(k % 2 ? 6.4 : 9, -90 + k * (360 / 22), 12, 12).join(' ')).join(', '), '', .4), L('12 8, 12 12', 'acc'), D(12, 15, .9, 'acc')])], [['.a', 'jelly']]),
+  i('anger', 'manga anime mad angry vein cross', [K('a acc', [P('M10.25 4c-.25 3.5-2.75 6-6.25 6.25'), P('M13.75 4c.25 3.5 2.75 6 6.25 6.25'), P('M10.25 20c-.25-3.5-2.75-6-6.25-6.25'), P('M13.75 20c.25-3.5 2.75-6 6.25-6.25')])], [['.a', 'beat']]),
+  i('onigiri', 'rice ball snack food japan anime', [K('a', [Z('12 3.5, 20.75 19.25, 3.25 19.25', '', 4), R(9, 13.75, 6, 5.5, 1, 'acc')])], [['.a', 'jelly']], { '.a': '12 19.25' }),
+  i('ramen', 'noodles bowl soup food japan anime', [P('M3 11.75h18c0 4.4-3.6 8-8 8h-2c-4.4 0-8-3.6-8-8z'), L('9 21, 15 21'), L('12.75 9.25, 19.5 3', 'acc'), L('15.75 10, 21 5.75', 'acc'), K('st', [P('M7 8.75c-.75-.9-.75-1.6 0-2.5s.75-1.6 0-2.5'), P('M10.5 8.75c-.75-.9-.75-1.6 0-2.5s.75-1.6 0-2.5')])], [['.st', 'rise']]),
+  i('torii', 'shrine gate japan temple travel', [K('a', [P('M2.75 4.75c3 .9 6 1.35 9.25 1.35s6.25-.45 9.25-1.35'), L('4.5 9.75, 19.5 9.75'), L('7 6, 6 20.5'), L('17 6, 18 20.5'), L('12 6.1, 12 9.75', 'acc')])], [['.a', 'hop']], { '.a': '12 20.5' }),
+  i('cherry-blossom', 'sakura flower spring japan anime petal', [K('a', [...[0, 72, 144, 216, 288].map((d) => P(petal(d - 90))), D(12, 12, 1.4, 'acc')])], [['.a', 'turn72']]),
+  i('lantern', 'paper lantern festival light night', [L('12 1.75, 12 4.25', 'h'), K('a', [R(9, 4.25, 6, 1.75, .6), R(9, 18, 6, 1.75, .6), E(12, 12, 6.75, 6), ['e', 12, 12, 2.75, 6, 'acc'], L('12 19.75, 12 22')])], [['.a', 'swing']], { '.a': '12 2' }),
+];

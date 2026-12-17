@@ -76,6 +76,19 @@ if (!preview) zip(path.join(A, 'downloads/sway-icons-svg.zip'), svgs);
 else fs.rmSync(path.join(A, 'downloads'), { recursive: true });
 
 const cats = new Set(meta.map((m) => m.category)).size;
+const SITE = (pkg.homepage || 'https://sway.kognare.com').replace(/\/+$/, '');
+const REPO = 'https://github.com/SuparvaCode/sway';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sway', url: SITE + '/', description: `Free, open-source animated line icons and four original fonts.` },
+  { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'Sway icons and fonts', description: `${meta.length} animated line icons and four original typefaces, with packages for React, Vue, Svelte, plain HTML and a web component.`, url: SITE + '/', codeRepository: REPO, license: 'https://opensource.org/licenses/MIT', programmingLanguage: ['JavaScript', 'TypeScript', 'CSS'], version: pkg.version, image: SITE + '/og.png', keywords: 'animated icons, svg icons, icon library, react icons, vue icons, svelte icons, open source fonts, free fonts' }
+];
+
+// Files for search engines and AI agents, served from the site root.
+for (const f of fs.readdirSync(path.join(ROOT, 'src/site/static'))) fs.copyFileSync(path.join(ROOT, 'src/site/static', f), path.join(OUT, f));
+for (const f of ['llms.txt', 'llms-full.txt']) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+fs.copyFileSync(path.join(ROOT, 'dist/icons.json'), path.join(OUT, 'icons.json'));
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
 const cfg = { version: pkg.version, cdn: CDN, fonts: FONTS, zips: !preview };
 const html = read('src/site/index.html')
   .split('__META__').join(JSON.stringify(meta).replace(/</g, '\\u003c'))
@@ -85,7 +98,9 @@ const html = read('src/site/index.html')
   .split('__ZIPICONS__').join('assets/downloads/sway-icons-svg.zip')
   .split('__COUNT__').join(String(meta.length))
   .split('__CATS__').join(String(cats))
-  .split('__VERSION__').join(pkg.version);
+  .split('__VERSION__').join(pkg.version)
+  .split('__SITE__').join(SITE)
+  .split('__LDJSON__').join(JSON.stringify(ld).replace(/</g, '\\u003c'));
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 
 const list = (d, b = '') => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? list(path.join(d, e.name), b + e.name + '/') : [b + e.name]);

@@ -1,4 +1,4 @@
-import { P, R, C, L, Z, D, K, i, arc, seal, badge } from './_h.mjs';
+import { P, R, C, L, Z, D, K, i, arc, seal, badge, G, polar, f } from './_h.mjs';
 export const category = 'Security';
 const shield = P('M12 20.75c4-1.5 7-5.1 7-9.5V6.6a1 1 0 0 0-.7-.95L12.6 3.4a2 2 0 0 0-1.2 0L5.7 5.65a1 1 0 0 0-.7.95v4.65c0 4.4 3 8 7 9.5z', 'sh');
 const body = R(5, 10.25, 14, 10, 2.75);
@@ -17,4 +17,16 @@ export default [
   i('badge-check', 'verified certified approved seal', [P(seal(), 'b'), badge.check(12, 12, 'bd pl acc')], [['.b', 'turn36'], ['.bd', 'draw .1']]),
   i('vault', 'safe money secure storage', [R(3.75, 3.75, 16.5, 16.5, 3), K('d acc', [C(12, 12, 4), L('12 8, 12 9.75'), L('12 14.25, 12 16'), L('8 12, 9.75 12'), L('14.25 12, 16 12')]), L('3.75 8, 2.75 8'), L('3.75 16, 2.75 16')], [['.d', 'spin']]),
   i('password', 'pin code dots secret', [R(2.75, 6.5, 18.5, 11, 3), D(7.25, 12, 1.2, 'd1 acc'), D(11, 12, 1.2, 'd2 acc'), D(14.75, 12, 1.2, 'd3 acc'), L('17.5 10, 17.5 14', 'c')], [['.d1', 'pop'], ['.d2', 'pop .08'], ['.d3', 'pop .16'], ['.c', 'cursor inf']], { '.d1': '7.25 12', '.d2': '11 12', '.d3': '14.75 12' }),
+  // added: certificates, network and threat icons
+  i('certificate', 'ssl tls https cert diploma award verified', [P('M12.5 16.5H5.5A2.5 2.5 0 0 1 3 14V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v4.25'), L('6.75 8, 17.25 8'), L('6.75 11.25, 11.5 11.25'), K('s', [C(17.25, 15, 3, 'acc'), L('15.6 17.5, 15.25 20.75, 17.25 19.75, 19.25 20.75, 18.9 17.5', 'acc', .3)])], [['.s', 'swing']], { '.s': '17.25 12' }),
+  i('shield-lock', 'secure protected ssl encryption privacy', [shield, R(9, 11.5, 6, 4.75, 1.25, 'acc'), P('M10.25 11.5V10a1.75 1.75 0 0 1 3.5 0v1.5', 'sk acc')], [['.sk', 'transform:translateY(-1.25px)'], ['.sh', 'pop']], { '.sh': '12 12' }),
+  i('lock-keyhole', 'secure locked private ssl https', [body, P('M8.25 10.25V7.75a3.75 3.75 0 0 1 7.5 0v2.5', 'sk'), K('k acc', [C(12, 14.25, 1.4), L('12 15.65, 12 17.25')])], [['.sk', 'transform:translateY(-1.75px)'], ['.k', 'pop']], { '.k': '12 15.25' }),
+  i('firewall', 'network protection block wall fire security', [R(3, 11.75, 18, 8.75, 2), L('3 16.1, 21 16.1'), P('M9 11.75v4.35M15 11.75v4.35M6 16.1v4.4M12 16.1v4.4M18 16.1v4.4'), K('fl acc', [P('M12 1.75c.7 2.1 3.25 3.2 3.25 5.6a3.25 3.25 0 0 1-6.5 0c0-1.2.6-2.1 1.4-2.85.25 1 .8 1.6 1.5 1.7-.15-1.7-.2-3 .35-4.45z')])], [['.fl', 'flicker']], { '.fl': '12 10' }),
+  i('vpn', 'private network tunnel secure connection', [shield, K('g acc', [C(12, 11.5, 4.25), ['e', 12, 11.5, 1.75, 4.25, 'm'], L('7.75 11.5, 16.25 11.5')])], [['.m', 'meridian'], ['.sh', 'pop']], { '.m': '12 11.5', '.sh': '12 12' }),
+  i('virus', 'malware threat infection bug security', [K('a', [C(12, 12, 5), ...[0, 45, 90, 135, 180, 225, 270, 315].flatMap((d) => { const [x1, y1] = polar(5, d), [x2, y2] = polar(7.5, d), [x3, y3] = polar(8.6, d); return [L(`${x1} ${y1}, ${x2} ${y2}`), C(x3, y3, 1.1)]; }), D(10.5, 10.75, .9, 'acc'), D(13.6, 12.6, .9, 'acc'), D(11, 13.9, .6, 'acc')])], [['.a', 'turn']]),
+  i('user-lock', 'account secure private login protected', [C(9.5, 8, 3.25), P('M3.25 19.75a6.25 6.25 0 0 1 9.25-5.5'), R(14.5, 15.25, 6.5, 5, 1.25, 'acc'), P('M15.85 15.25v-1.25a1.9 1.9 0 0 1 3.8 0v1.25', 'sk acc')], [['.sk', 'transform:translateY(-1.25px)']]),
+  i('two-factor', '2fa otp code verify sms authentication mfa', [R(6.5, 2.75, 11, 18.5, 2.75), L('10.5 18, 13.5 18'), D(9.5, 10.5, 1, 'd1 acc'), D(12, 10.5, 1, 'd2 acc'), D(14.5, 10.5, 1, 'd3 acc')], [['.d1', 'pop'], ['.d2', 'pop .08'], ['.d3', 'pop .16']], { '.d1': '9.5 10.5', '.d2': '12 10.5', '.d3': '14.5 10.5' }),
+  i('radar', 'scan detect threat monitor sweep', [C(12, 12, 8.5), C(12, 12, 4.75), L('12 12, 17.75 6.25', 'sw acc'), D(8.25, 8.75, 1.1, 'b acc')], [['.sw', 'spin'], ['.b', 'pop .3']], { '.b': '8.25 8.75' }),
+  i('database-lock', 'secure data encrypted storage sql', [['e', 12, 6, 7.5, 2.75], P('M19.5 6v5.5M4.5 6v12c0 1.52 3.36 2.75 7.5 2.75h.25'), P('M4.5 12c0 1.52 3.36 2.75 7.5 2.75'), R(14.75, 15.25, 6.25, 5, 1.25, 'acc'), P('M16.05 15.25V14a1.85 1.85 0 0 1 3.7 0v1.25', 'sk acc')], [['.sk', 'transform:translateY(-1.25px)']]),
+  i('incognito', 'private browsing anonymous spy hidden', [L('3.5 11.5, 20.5 11.5'), K('h', [P('M6.25 11.5l1.5-5.5a1.5 1.5 0 0 1 2.05-1l1.6.65a1.5 1.5 0 0 0 1.2 0l1.6-.65a1.5 1.5 0 0 1 2.05 1l1.5 5.5')]), K('g acc', [C(8, 16.5, 2.75), C(16, 16.5, 2.75), P('M10.75 16.25a1.25 1.25 0 0 1 2.5 0')])], [['.h', 'nudgeup'], ['.g', 'blink']], { '.g': '12 16.5' }),
 ];

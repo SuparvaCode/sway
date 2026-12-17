@@ -1,11 +1,13 @@
 # Sway
 
+[![Icons: MIT](https://img.shields.io/badge/icons-MIT-2b5cf0)](LICENSE) [![Fonts: OFL 1.1](https://img.shields.io/badge/fonts-OFL%201.1-2b5cf0)](packages/fonts/OFL.txt) [![633 icons](https://img.shields.io/badge/icons-633-1d1d1f)](https://sway.kognare.com) [![Agent skill](https://img.shields.io/badge/AI%20agents-skill%20included-1d1d1f)](skills/sway/SKILL.md)
+
 Open-source icons that move when you touch them, and four original typefaces to go with them.
 
-- **Sway icons**: 582 original line icons in 28 categories, each with its own small hover animation. Change the stroke width, colour, accent colour, two-tone fill, motion speed and how round the corners are. MIT licence.
+- **Sway icons**: 633 original line icons in 29 categories, each with its own small hover animation. Change the stroke width, colour, accent colour, two-tone fill, motion speed and how round the corners are. MIT licence.
 - **Sway fonts**: Kiln Sans, Plumb Grotesk, Vellum Serif and Margin Hand, as WOFF2 and TTF with ready CSS. SIL Open Font License 1.1.
 
-> Nothing is published to npm yet, and the repository is private for now. The CDN links below start working once it is public and tagged `v0.1.0`.
+> The npm packages are not published yet. The CDN links below work once the `v0.1.0` tag exists on this repository.
 
 Browse everything at https://sway.kognare.com, or build the site locally (see Building).
 
@@ -95,6 +97,12 @@ Sway.play(element);  // play an icon's motion once
 
 Or `npm i sway-fonts` and `import 'sway-fonts/kiln-sans.css'`. `fonts.css` loads all four families.
 
+## For AI agents
+
+`skills/sway/SKILL.md` is an Agent Skill that teaches coding agents that read Agent Skills, such as Claude Code, how to add Sway icons and fonts to any project, with `skills/sway/references/icons.md` as the searchable icon list. Copy the `skills/sway` folder into your agent's skills folder, for example `.claude/skills/sway` in a project.
+
+The site also serves https://sway.kognare.com/llms.txt, https://sway.kognare.com/llms-full.txt and https://sway.kognare.com/icons.json for language models and tools.
+
 ## Motion
 
 Icons stay still until something asks them to move.
@@ -104,9 +112,85 @@ Icons stay still until something asks them to move.
 | `sway-hover` | any parent, such as a button or link | hover or keyboard focus of that parent |
 | `sway-self` | the icon | hover of the icon itself |
 | `sway-run` | the icon | once, when the class is added (or call `Sway.play(el)`) |
-| `sway-still` | any parent | never: no motion inside |
+| `sway-loop` | the icon or any parent | all the time, on repeat |
+| `sway-still` | the icon or any parent | never: no motion inside |
 
-`prefers-reduced-motion: reduce` turns all motion off. A few icons, like `loader`, move all the time by design.
+### Per-icon motion
+
+Every icon takes a `motion` setting, so one icon can loop or stay still while the rest move on hover. It does the same thing everywhere:
+
+| Value | What it does |
+| --- | --- |
+| `hover` (default) | moves when a `sway-hover` parent is hovered or focused |
+| `loop` | plays on repeat, no hover needed (adds `sway-loop`) |
+| `off` | never moves, even inside a `sway-hover` parent (adds `sway-still`) |
+
+```html
+<!-- CDN script -->
+<i data-sway="loader" data-motion="loop"></i>
+<sway-icon name="radio" motion="loop"></sway-icon>
+<button class="sway-hover"><i data-sway="heart" data-motion="off"></i> Like</button>
+
+<!-- plain SVG files: add the class yourself -->
+<svg class="sway sway-rocket sway-loop">…</svg>
+```
+
+```jsx
+<BellRing motion="loop" />          // React, Vue and Svelte take the same prop
+<Heart motion="off" />
+```
+
+```js
+Sway.svg('bell-ring', { motion: 'loop' });
+```
+
+`sway-still` always wins: on the icon or any parent it stops hover and loop alike. A loop runs at the icon's normal speed; set `--sway-speed: 2` on it or a parent to loop at half speed.
+
+`prefers-reduced-motion: reduce` turns all motion off, loops included. A few icons, like `loader`, move all the time by design.
+
+### Hover effect
+
+Pick what hovering or focusing an icon does with `hover`. Like `motion`, it works the same in every package:
+
+| `hover` | On hover or focus | Plain SVG classes |
+| --- | --- | --- |
+| `motion` (default) | the icon moves | none |
+| `color` | the colour changes, no motion | `sway-hc sway-calm` |
+| `both` | it moves and the colour changes | `sway-hc` |
+| `none` | nothing happens (a loop still plays) | `sway-calm` |
+
+Set the colours it changes to, and how fast it fades:
+
+| Prop | Attribute | CSS variable | What it sets |
+| --- | --- | --- | --- |
+| `hoverColor` | `hover-color` | `--sway-hover-color` | icon colour on hover (default: the accent, then Sway blue) |
+| `hoverAccent` | `hover-accent` | `--sway-hover-accent` | accent part on hover (default: the hover colour, so the whole icon changes) |
+| `hoverFill` | `hover-fill` | `--sway-hover-fill` | two-tone fill on hover |
+| `transition` | `transition` | `--sway-transition` | the colour fade, like `.3s ease` or `300` (ms). Default `.2s ease` |
+| `color`, `accent`, `fill` | same names | `color`, `--sway-accent`, `--sway-fill` | colours when not hovered |
+
+Any hover colour on its own turns on `both`. On `<i data-sway>` use the `data-` versions (`data-hover="color"`, `data-hover-color="#e5484d"`).
+
+```jsx
+// React, Vue and Svelte take the same props (Vue templates can write hover-color)
+<Heart hover="color" hoverColor="#e5484d" hoverFill="#e5484d33" />
+<Bell hover="both" hoverAccent="#f5a524" transition=".35s ease" />
+<Settings hover="none" />
+```
+
+```html
+<i data-sway="heart" data-hover="color" data-hover-color="#e5484d"></i>
+<sway-icon name="bell" hover="both" hover-color="#2b5cf0" transition="300"></sway-icon>
+
+<!-- or theme a whole area from CSS -->
+<nav class="sway-hover sway-hc" style="--sway-hover-color:#2b5cf0; --sway-transition:.3s ease">…</nav>
+```
+
+```js
+Sway.svg('heart', { hover: 'color', hoverColor: '#e5484d', transition: 250 });
+```
+
+Colour changes still happen with `prefers-reduced-motion`, because they don't move anything.
 
 ## Settings in CSS
 
@@ -119,6 +203,10 @@ Set these on any element, and every icon inside follows.
 | `--sway-accent` | colour of the accent part | the text colour |
 | `--sway-fill` | soft fill behind the main shape (two-tone) | none |
 | `--sway-speed` | motion length (2 is half speed) | `1` |
+| `--sway-hover-color` | icon colour on hover, for `sway-hc` icons | the accent, then `#2b5cf0` |
+| `--sway-hover-accent` | accent part on hover | the hover colour |
+| `--sway-hover-fill` | two-tone fill on hover | the fill |
+| `--sway-transition` | colour fade | `.2s ease` |
 
 ```css
 .toolbar { --sway-size: 20px; --sway-stroke: 1.8; --sway-accent: #e4572e; }
@@ -163,6 +251,10 @@ No dependencies are needed to build. Node 18 or newer. `site-dist/` is a static 
 ## Where the icons and fonts come from
 
 Every icon and every letter is drawn from scratch for this set. Lucide, Tabler, Phosphor and Heroicons were used only as a checklist of which icons people commonly need. No paths, outlines or files were copied or traced from them or from any other set. The fonts are built in code from centreline skeletons; no outlines were taken from any other font.
+
+## Brand logos
+
+Sway draws no company logos, outline or filled. A search for a company or product name (GitHub, OpenAI, Google, Docker and so on) on the site, in `icons.json` (`keywords`) and in the agent skill lands on the closest generic icon instead, such as `git-branch` for GitHub or `sparkle` for an AI assistant. If you need the real logos, use a dedicated brand icon set alongside Sway and follow each company's brand rules.
 
 ## Contributing
 

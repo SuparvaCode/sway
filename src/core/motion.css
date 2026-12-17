@@ -1,16 +1,26 @@
 /* Sway icons: hover and focus motion. MIT licence.
    Use: link this file, inline an icon's SVG, then put .sway-hover on the button or link around it
    (or .sway-self on the SVG itself). Add .sway-run to play a motion once from script.
-   Settings (any CSS scope): --sway-size, --sway-stroke, --sway-accent, --sway-fill, --sway-speed. */
+   Per icon: .sway-loop on the SVG (or a parent) plays its motion all the time; .sway-still turns motion off.
+   .sway-still always wins, and reduced motion turns everything off.
+   Hover effect: .sway-hc changes colour on hover or focus; .sway-calm stops the hover motion (loops still play).
+   So hover colour only is .sway-hc.sway-calm, both is .sway-hc, and nothing is .sway-calm.
+   Settings (any CSS scope): --sway-size, --sway-stroke, --sway-accent, --sway-fill, --sway-speed,
+   --sway-hover-color, --sway-hover-accent, --sway-hover-fill, --sway-transition. */
 :root {
   --sway-ease: cubic-bezier(.33, 1, .68, 1);
   --sway-spring: cubic-bezier(.34, 1.56, .64, 1);
 }
-.sway { width: var(--sway-size, 1.5em); height: var(--sway-size, 1.5em); stroke-width: var(--sway-stroke, 1.6); overflow: visible; flex: none; vertical-align: middle; }
-.sway * { transform-box: view-box; transform-origin: 12px 12px; transition: transform calc(.45s * var(--sway-speed, 1)) var(--sway-spring), opacity .3s ease, color .2s ease, stroke-dasharray calc(.45s * var(--sway-speed, 1)) var(--sway-ease); }
+.sway { width: var(--sway-size, 1.5em); height: var(--sway-size, 1.5em); stroke-width: var(--sway-stroke, 1.6); overflow: visible; flex: none; vertical-align: middle; transition: color var(--sway-transition, .2s ease); }
+.sway * { transform-box: view-box; transform-origin: 12px 12px; transition: transform calc(.45s * var(--sway-speed, 1)) var(--sway-spring), opacity .3s ease, color var(--sway-transition, .2s ease), fill var(--sway-transition, .2s ease), stroke-dasharray calc(.45s * var(--sway-speed, 1)) var(--sway-ease); }
 .sway .sw-acc { color: var(--sway-accent, currentColor); }
 .sway .sway-dot.sw-acc { fill: var(--sway-accent, currentColor); }
 .sway .sw-f { fill: var(--sway-fill, none); }
+/* Hover colour: on .sway-hc icons (or inside a .sway-hc parent), when pointed at or focused. */
+.sway:is(.sway-hc, .sway-hc *):is(.sway-self:hover, .sway-self:focus-visible, .sway-hover:hover *, .sway-hover:focus-visible *) { color: var(--sway-hover-color, var(--sway-accent, #2b5cf0)); }
+.sway:is(.sway-hc, .sway-hc *):is(.sway-self:hover, .sway-self:focus-visible, .sway-hover:hover *, .sway-hover:focus-visible *) .sw-acc { color: var(--sway-hover-accent, var(--sway-hover-color, var(--sway-accent, currentColor))); }
+.sway:is(.sway-hc, .sway-hc *):is(.sway-self:hover, .sway-self:focus-visible, .sway-hover:hover *, .sway-hover:focus-visible *) .sway-dot.sw-acc { fill: var(--sway-hover-accent, var(--sway-hover-color, var(--sway-accent, currentColor))); }
+.sway:is(.sway-hc, .sway-hc *):is(.sway-self:hover, .sway-self:focus-visible, .sway-hover:hover *, .sway-hover:focus-visible *) .sw-f { fill: var(--sway-hover-fill, var(--sway-fill, none)); }
 .sway [transform] { transform-origin: 0 0; transition: none; }
 @keyframes sway-turn { to { transform: rotate(90deg); } }
 @keyframes sway-turn-36 { to { transform: rotate(36deg); } }
@@ -89,3 +99,6 @@
 @keyframes sway-swap-b { 0%,100% { transform: none; } 45% { transform: translateX(-2.5px); } }
 @keyframes sway-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -2; } }
 @keyframes sway-sweep { 0%,100% { transform: none; } 30% { transform: translateY(-4.5px); } 70% { transform: translateY(4.5px); } }
+/* Looping: every motion repeats while .sway-loop is on the icon or a parent. */
+@keyframes sway-to { 0%, 100% { transform: none; } 50% { transform: var(--sway-to, none); } }
+.sway:is(.sway-loop, .sway-loop *) * { animation-iteration-count: infinite !important; }
