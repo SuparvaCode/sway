@@ -7,7 +7,7 @@ Open-source icons that move when you touch them, and four original typefaces to 
 - **Sway icons**: 633 original line icons in 29 categories, each with its own small hover animation. Change the stroke width, colour, accent colour, two-tone fill, motion speed and how round the corners are. MIT licence.
 - **Sway fonts**: Kiln Sans, Plumb Grotesk, Vellum Serif and Margin Hand, as WOFF2 and TTF with ready CSS. SIL Open Font License 1.1.
 
-> The npm packages are not published yet. The CDN links below work once the `v0.1.0` tag exists on this repository.
+> The npm packages are waiting on npm's review and can't be installed yet. Until then, use the CDN links below, which work now.
 
 Browse everything at https://sway.kognare.com, or build the site locally (see Building).
 
