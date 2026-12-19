@@ -68,8 +68,7 @@ kbd{font:12px var(--mono);border:1px solid var(--line2);border-radius:5px;paddin
 h1{font:400 clamp(34px,5vw,50px)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 10px}
 h2{font:400 28px/1.15 var(--display);letter-spacing:-.01em;margin:0 0 6px}
 .lede{color:var(--soft);font-size:16.5px;max-width:56ch;margin:0}
-.pill{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:13.5px var(--mono)}
-.pill b{color:var(--soft);font-weight:400}
+.intro .quickstart{margin-top:18px}
 .btn{font-family:var(--ui);flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s;--sway-size:17px}
 .btn:hover{border-color:var(--line2);background:var(--raise)}
 .btn:active{transform:scale(.98)}
@@ -273,7 +272,7 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
       <div>
         <h1 id="hIcons">Icons that move.</h1>
         <p class="lede">__COUNT__ original line icons with a small hover animation each. Change the stroke, corners and colours, then copy what you need. Free and open source under MIT.</p>
-        <div class="pill"><span><b>$</b> npm i sway-icons</span><button type="button" class="btn sm" data-copytext="npm i sway-icons">Copy</button></div>
+        <a class="btn quickstart" href="#use">Use icons from the CDN</a>
       </div>
       <div class="strip" id="strip" aria-label="A few icons"></div>
     </div>
@@ -310,7 +309,7 @@ pre{margin:0;padding:14px 16px;font:13px/1.6 var(--mono);overflow-x:auto;white-s
       <div>
         <h1 id="hFonts">Type with a hand in it.</h1>
         <p class="lede">Four original typefaces drawn from scratch, for interfaces, headings, long reading and notes. Free under the SIL Open Font License.</p>
-        <div class="pill"><span><b>$</b> npm i sway-fonts</span><button type="button" class="btn sm" data-copytext="npm i sway-fonts">Copy</button></div>
+        <a class="btn quickstart" href="#use">Use fonts from the CDN</a>
       </div>
     </div>
   </div>
@@ -374,7 +373,6 @@ async function copy(text, what) {
   try { await navigator.clipboard.writeText(text); toast((what || 'Code') + ' copied'); }
   catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} ta.remove(); toast(ok ? (what || 'Code') + ' copied' : 'Copy was blocked here. Select the text to copy it.'); }
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-copytext]'); if (b) copy(b.dataset.copytext, 'Command'); });
 
 /* ---------- dropdown ---------- */
 let openMenu = null;
@@ -677,7 +675,7 @@ function renderFontSheet() {
 
 /* ---------- get started ---------- */
 const USE = {
-  icons: { lede: 'Load Sway from the CDN, or install the package for your framework. Icons move when you hover the element marked sway-hover. The motion setting makes any one icon loop or stay still, and the hover setting picks motion, a colour change, both or nothing.', tabs: [['cdn', 'CDN'], ['motion', 'Motion'], ['hover', 'Hover colour'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['js', 'JavaScript'], ['sprite', 'SVG sprite']],
+  icons: { lede: 'Load Sway from the CDN. The npm packages aren’t ready to install yet; the framework and JavaScript tabs preview their usage. Icons move when you hover the element marked sway-hover. The motion setting makes any one icon loop or stay still, and the hover setting picks motion, a colour change, both or nothing.', tabs: [['cdn', 'CDN'], ['motion', 'Motion'], ['hover', 'Hover colour'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['js', 'JavaScript'], ['sprite', 'SVG sprite']],
     code: (t) => ({
       cdn: `<link rel="stylesheet" href="${CDN}/dist/sway.css">\n<script src="${CDN}/dist/sway.js" data-auto><\/script>\n\n<button class="sway-hover">\n  <i data-sway="bell-ring"></i> Notifications\n</button>\n\n<sway-icon name="rocket" size="28"></sway-icon>`,
       hover: `<!-- colour change only, no motion -->\n<button class="sway-hover"><i data-sway="heart" data-hover="color" data-hover-color="#e5484d"></i> Like</button>\n<Heart hover="color" hoverColor="#e5484d" />   {/* React, Vue, Svelte */}\n\n<!-- motion and colour together, with a slower fade -->\n<sway-icon name="bell" hover="both" hover-color="#2b5cf0" transition="300"></sway-icon>\n\n<!-- nothing on hover -->\n<Settings hover="none" />\n\n/* theme from CSS, for icons with the class sway-hc (or inside a parent with it) */\n.nav {\n  --sway-hover-color: #2b5cf0;\n  --sway-hover-accent: #f5a524;\n  --sway-hover-fill: #2b5cf022;\n  --sway-transition: .3s ease;\n}`,
@@ -688,7 +686,7 @@ const USE = {
       js: `npm i sway-icons\n\nimport Sway from 'sway-icons';\n\nSway.svg('search', { size: 20, stroke: 1.8, roundness: 0.4 }); // SVG string\nSway.names;            // every icon name\nSway.play(element);    // play an icon's motion once`,
       sprite: `<svg width="24" height="24"><use href="${CDN}/dist/sprite.svg#sway-heart"/></svg>\n\n<!-- one file per icon -->\n<img src="${CDN}/dist/svg/heart.svg" width="24" height="24" alt="">`
     })[t] },
-  fonts: { lede: 'Link one family or all four from the CDN, or install the package. Each family ships as WOFF2 for the web and TTF for your computer.', tabs: [['link', 'Link tag'], ['import', '@import'], ['npm', 'npm'], ['all', 'All families']],
+  fonts: { lede: 'Link one family or all four from the CDN. The npm packages aren’t ready to install yet; the npm tab previews their usage. Each family ships as WOFF2 for the web and TTF for your computer.', tabs: [['link', 'Link tag'], ['import', '@import'], ['npm', 'npm'], ['all', 'All families']],
     code: (t) => ({
       link: `<link rel="stylesheet" href="${CDN}/packages/fonts/kiln-sans.css">\n\n<style>\n  body { font-family: "Kiln Sans", system-ui, sans-serif; }\n</style>`,
       import: `@import url("${CDN}/packages/fonts/vellum-serif.css");\n\nh1 { font-family: "Vellum Serif", Georgia, serif; }`,
