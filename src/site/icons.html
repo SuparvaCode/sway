@@ -1,0 +1,45 @@
+<section class="hero" aria-labelledby="h">
+  <div class="wrap">
+    <div class="say">
+      <h1 id="h">Icons that move.</h1>
+      <div><p>__COUNT__ line icons, each with one small movement of its own. Set the stroke, corners and colours, then copy the code. Free and open source.</p>
+      <div class="acts"><a class="btn sway-hover" href="start/">Use them on your site{i:arrow-right}</a><a class="link" id="toShelf" href="#shelf">Browse the icons</a></div></div>
+    </div>
+    <div class="parade" id="parade" role="group" aria-label="A few of the icons">__PARADE__</div>
+    <div class="hero-foot"><span>The faint lines are the other places each icon goes. Point at one to play it.</span><button type="button" id="still" aria-pressed="false">{i:pause}<b>Pause</b></button></div>
+  </div>
+</section>
+<div class="wrap lib" id="shelf">
+  <div class="rail" id="rail">
+    <h2>Style</h2>
+    <div id="railStyle"></div>
+    <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+  </div>
+  <section aria-label="Icon library">
+    <div class="tools">
+      <div class="field">{i:search}<input id="q" type="search" placeholder="Search __COUNT__ icons" aria-label="Search icons" autocomplete="off" spellcheck="false"><kbd id="kbd">/</kbd><button type="button" class="ib" id="clr" aria-label="Clear search" hidden>{i:close}</button></div>
+      <div class="dd" id="catDD"></div>
+      <div class="dd" id="styleHost">
+        <button type="button" class="sel" id="styleBtn" aria-expanded="false" aria-controls="styleMenu">{i:sliders}Style{i:chevron-down:chev}</button>
+        <div class="menu" id="styleMenu" role="group" aria-label="Icon style"></div>
+      </div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div id="grid"></div>
+  </section>
+</div>
+<div id="stylePanel">
+  <div class="pr full"><span>Size</span><div class="mini" id="sizeSeg" role="group" aria-label="Size in pixels"></div></div>
+  <div class="pr"><span>Stroke</span><input type="range" id="stroke" min="1" max="2.5" step="0.1" aria-label="Stroke width"><output id="oStroke"></output></div>
+  <div class="pr"><span>Corners</span><input type="range" id="round" min="0" max="2" step="0.1" aria-label="Corner roundness, 0 is sharp and 2 is soft"><output id="oRound"></output></div>
+  <div class="pr"><span>Speed</span><input type="range" id="speed" min="0.5" max="2" step="0.1" aria-label="Motion speed"><output id="oSpeed"></output></div>
+  <div class="pr full"><span>Moves</span><div class="mini" id="motionSeg" role="group" aria-label="When icons move"></div></div>
+  <div class="pr full"><span>Hover</span><div class="mini" id="hoverSeg" role="group" aria-label="What hover does"></div></div>
+  <div class="pr full" id="hcRow"><span>On hover</span><div class="sw" id="swHover"></div></div>
+  <div class="pr full"><span>Colour</span><div class="sw" id="swColor"></div></div>
+  <div class="pr full"><span>Accent</span><div class="sw" id="swAcc"></div></div>
+  <div class="pr"><span>Two-tone</span><span></span><input type="checkbox" class="switch" id="duo" role="switch" aria-label="Two-tone fill"></div>
+  <button type="button" class="btn line sm" id="reset" hidden>{i:rotate-ccw}Back to the original</button>
+</div>
+<noscript><div class="wrap" style="padding-block:2rem"><h2>Sway icons</h2><p>__COUNT__ animated line icons in __CATS__ categories. Turn on JavaScript to browse and customise them, or read the <a href="llms.txt">plain-text guide</a> and the <a href="icons.json">icon index</a>.</p></div></noscript>
+<dialog class="dock" id="dock" aria-labelledby="dName"><div class="d-in" id="dockIn"></div></dialog>

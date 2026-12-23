@@ -18,7 +18,7 @@ Thanks for helping. New icons, fixes to drawings and better motion are all welco
 | `src/core/render.js` | turns a source into SVG at any roundness |
 | `src/core/motion.css` | base styles and keyframes |
 | `scripts/build.mjs` | builds everything in `dist/` |
-| `scripts/site.mjs` | builds the showcase page in `site/` |
+| `scripts/site.mjs` | builds the website (`src/site/`) into `site-dist/`: icons, typefaces and get started |
 | `scripts/variant.mjs` | bakes a custom SVG set |
 
 ## The source format
