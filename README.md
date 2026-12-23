@@ -246,7 +246,7 @@ node scripts/site.mjs --cdn       # site that loads its assets from jsDelivr
 node scripts/site.mjs --preview   # site copy without zip files, for hosts that can't serve them
 ```
 
-No dependencies are needed to build. Node 18 or newer. `site-dist/` is a static folder (index.html plus assets/) that can go on any static host. Set the CDN base for the site's code snippets with `"sway": { "cdn": "..." }` in package.json or `SWAY_CDN`.
+No dependencies are needed to build. Node 18 or newer. `site-dist/` is a static folder (three pages plus assets/) that can go on any static host. Set the CDN base for the site's code snippets with `"sway": { "cdn": "..." }` in package.json or `SWAY_CDN`.
 
 ## Where the icons and fonts come from
 

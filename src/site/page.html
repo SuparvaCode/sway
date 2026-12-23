@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name=color-scheme]').content={light:'light',dark:'dark'}[JSON.parse(localStorage.getItem('sway-site')).theme]||'light dark'}catch(e){}</script>
+<link rel="canonical" href="__SITE__/__PATH__">
+<link rel="icon" href="__R__favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="__R__apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="__R__llms.txt" title="Sway guide for language models">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sway">
+<meta property="og:url" content="__SITE__/__PATH__">
+<meta property="og:title" content="__OGTITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sway: icons that move. A bell, a hammer, a sailboat and an hourglass, each drawn with faint lines showing where it goes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__OGTITLE__">
+<meta name="twitter:description" content="__DESC__">
+<meta name="twitter:image" content="__SITE__/og.png">
+<script type="application/ld+json">__LDJSON__</script>
+<meta name="theme-color" content="#f5f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b17" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="__FONTS__/woff2/VellumSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="__FONTS__/woff2/KilnSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="__FONTS__/fonts.css">
+<link rel="stylesheet" href="__ICONS__/sway.css">
+<style>
+__CSS__</style>
+<noscript><style>#theme,.hero-foot>*,#toShelf,#rail,#stylePanel,.tools,[data-css],.more .code,.step [data-code],.live{display:none!important}.lib,.more{display:block}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="logo sway-hover" href="__HOME__" aria-label="Sway home">{i:sparkles}<span>Sway</span></a>
+  <nav aria-label="Main"><a href="__HOME__"__CUR_ICONS__>Icons</a><a href="__R__fonts/"__CUR_FONTS__>Typefaces</a><a href="__R__start/"__CUR_START__>Get started</a></nav>
+  <div class="end">
+    <a class="ib gh sway-hover" href="__REPO__" aria-label="Sway on GitHub" title="Source code on GitHub">{i:git-fork}</a>
+    <button type="button" class="ib sway-hover" id="theme" title="Light or dark"><span class="to-dark">{i:moon}<span class="vh">Switch to dark theme</span></span><span class="to-light">{i:sun}<span class="vh">Switch to light theme</span></span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+__MAIN__
+</main>
+<footer class="foot"><div class="wrap">
+  <div><a class="logo" href="__HOME__">{i:sparkles}Sway</a><p>Version __VERSION__. Made by <a href="https://kognare.com">Kognare</a>, a small software studio.</p></div>
+  <div><h2>Take it all</h2><ul>__DOWNLOADS__<li><a href="__REPO__">Source code on GitHub</a></li></ul></div>
+  <div><h2>Licences</h2><p>Icons are MIT. Typefaces are SIL Open Font License 1.1. Both are free for commercial work.</p></div>
+  <div id="brand-logos"><h2>Brand logos</h2><p>Sway draws no company logos. Search a brand name to find the closest generic icon, or use a dedicated brand set and follow that company's rules.</p></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+__SCRIPTS__
+<script>
+{
+const CFG = __CFG__;
+const UI = __UI__;
+__JS__}
+</script>
+</body>
+</html>

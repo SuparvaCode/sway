@@ -115,6 +115,14 @@ if (fs.existsSync(P('site-dist/index.html'))) {
   ok(ldOk, 'structured data parses');
   const d = html.match(/<meta name="description" content="([^"]*)"/);
   ok(d && d[1].length <= 160, 'meta description is 160 characters or fewer');
+  for (const sub of ['fonts', 'start']) {
+    const f = P('site-dist', sub, 'index.html'); ok(fs.existsSync(f), 'site page ' + sub); if (!fs.existsSync(f)) continue;
+    const h = fs.readFileSync(f, 'utf8');
+    for (const m of h.matchAll(/(?:href|src)="\.\.\/([^"$#]*)"/g)) ok(fs.existsSync(P('site-dist', m[1], /\/$|^$/.test(m[1]) ? 'index.html' : '')), `site ${sub} links to ` + (m[1] || 'home'));
+    ok(!/__[A-Z]+__|\{i:/.test(h), `site ${sub} has no unfilled placeholders`);
+    ok((h.match(/<meta name="description" content="([^"]*)"/) || [])[1]?.length <= 160, `site ${sub} description is 160 characters or fewer`);
+    ok(fs.readFileSync(P('site-dist/sitemap.xml'), 'utf8').includes(`/${sub}/</loc>`), `sitemap has ${sub}`);
+  }
 }
 
 console.log(`${checks - fails} of ${checks} checks passed`);

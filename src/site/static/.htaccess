@@ -1,0 +1,6 @@
+# Browsers check for a new version of the pages, styles and scripts on every visit (a quick "not changed" when there is none).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:html|xml|txt|json|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
