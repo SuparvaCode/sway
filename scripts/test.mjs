@@ -104,6 +104,23 @@ if (fs.existsSync(P('skills/sway/SKILL.md'))) {
   const names = new Set(JSON.parse(fs.readFileSync(P('dist/icons.json'), 'utf8')).map((m) => m.name));
   for (const m of sk.matchAll(/(?:data-sway|name)="([a-z0-9-]+)"/g)) ok(names.has(m[1]), 'skill example icon exists: ' + m[1]);
 }
+// Agent guides must agree with the site's npm release switch.
+{
+  const pkg = JSON.parse(fs.readFileSync(P('package.json'), 'utf8'));
+  const npm = !!(pkg.sway && pkg.sway.npm);
+  const skill = fs.readFileSync(P('skills/sway/SKILL.md'), 'utf8');
+  const short = fs.readFileSync(P('llms.txt'), 'utf8');
+  const full = fs.readFileSync(P('llms-full.txt'), 'utf8');
+  const status = npm ? 'npm packages are available' : 'npm packages are not available yet';
+  for (const [name, doc] of [['skill', skill], ['short guide', short], ['full guide', full]]) {
+    ok(doc.includes(status), name + ' explains npm availability');
+    ok(doc.includes('dist/sway.css') && doc.includes('dist/svg/'), name + ' gives CDN and static SVG routes');
+    ok(!/__NPM[A-Z]+__/.test(doc), name + ' resolves npm placeholders');
+  }
+  ok(npm ? !skill.includes('(npm preview)') : skill.includes('### React (npm preview)') && skill.includes('### Vue 3 (npm preview)') && skill.includes('### Svelte 4 and 5 (npm preview)') && skill.includes('### JavaScript API (npm preview)') && skill.includes('### Font packages (npm preview)'), 'install examples reflect release switch');
+  ok(npm ? !short.includes('npm preview:') : short.includes('npm preview:'), 'short guide labels npm preview');
+  ok(full.startsWith(short) && full.includes(skill.replace(/^---[\s\S]*?---\n/, '')), 'full guide includes short guide and generated skill');
+}
 if (fs.existsSync(P('site-dist/index.html'))) {
   const html = fs.readFileSync(P('site-dist/index.html'), 'utf8');
   for (const m of html.matchAll(/(?:href|src)="(assets\/[^"$]+)"/g)) ok(fs.existsSync(P('site-dist', m[1])), 'site asset ' + m[1]);

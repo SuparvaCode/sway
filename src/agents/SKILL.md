@@ -21,7 +21,9 @@ Site: https://sway.kognare.com · Source: https://github.com/SuparvaCode/sway ·
 
 Check `package.json` first and follow the framework in use.
 
-### Plain HTML (no build step)
+__NPMSTATUS__
+
+### CDN (plain HTML or a framework, no npm)
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SuparvaCode/sway@v__VERSION__/dist/sway.css">
@@ -31,9 +33,11 @@ Check `package.json` first and follow the framework in use.
 <sway-icon name="rocket" size="28"></sway-icon>
 ```
 
+Load the CSS and script once at the page root. In a framework, prefer the standard `<sway-icon>` custom element (configure custom element handling if required). For static markup, use an SVG from https://cdn.jsdelivr.net/gh/SuparvaCode/sway@v__VERSION__/dist/svg/bell-ring.svg or download the desired SVG from the gallery.
+
 `<i data-sway>` takes `data-size`, `data-stroke`, `data-roundness` and `data-label`. `<sway-icon>` takes `name`, `size`, `stroke`, `roundness` and `label`.
 
-### React
+### React__NPMLABEL__
 
 ```bash
 npm install sway-icons sway-icons-react
@@ -49,7 +53,7 @@ import { BellRing, Search } from 'sway-icons-react';
 
 Component names are the icon name in PascalCase (`arrow-up-right` becomes `ArrowUpRight`). For a name that comes from data: `import { SwayIcon } from 'sway-icons-react/dynamic'` then `<SwayIcon name="rocket" />` (this loads every icon, so prefer named imports).
 
-### Vue 3
+### Vue 3__NPMLABEL__
 
 ```bash
 npm install sway-icons sway-icons-vue
@@ -63,7 +67,7 @@ import { BellRing } from 'sway-icons-vue';
 <template><BellRing :size="20" class="sway-self" /></template>
 ```
 
-### Svelte 4 and 5
+### Svelte 4 and 5__NPMLABEL__
 
 ```bash
 npm install sway-icons sway-icons-svelte
@@ -77,7 +81,7 @@ npm install sway-icons sway-icons-svelte
 <BellRing size={20} class="sway-self" />
 ```
 
-### JavaScript API and static files
+### JavaScript API__NPMLABEL__
 
 ```js
 import Sway from 'sway-icons';
@@ -86,9 +90,9 @@ Sway.names; // every icon name
 Sway.play(el); // play an icon's motion once
 ```
 
-Plain SVG files: `dist/svg/NAME.svg` (default corners), `dist/svg-sharp/NAME.svg` and `dist/svg-soft/NAME.svg`. All icons as a sprite: `dist/sprite.svg` with `<use href="sprite.svg#sway-NAME"/>`. Static SVGs have no motion.
+### Static SVG files
 
-If the npm packages can't be installed, use the CDN links above. They work in any framework.
+Plain SVG files: `dist/svg/NAME.svg` (default corners), `dist/svg-sharp/NAME.svg` and `dist/svg-soft/NAME.svg`. All icons as a sprite: `dist/sprite.svg` with `<use href="sprite.svg#sway-NAME"/>`. Static SVGs have no motion.
 
 ## 3. Motion and styling
 
@@ -143,6 +147,8 @@ Roundness runs from `0` (sharp) through `1` (default) to `2` (extra soft).
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SuparvaCode/sway@v__VERSION__/packages/fonts/kiln-sans.css">
 <style>body { font-family: "Kiln Sans", system-ui, sans-serif; }</style>
 ```
+
+### Font packages__NPMLABEL__
 
 Or `npm install sway-fonts` and `import 'sway-fonts/kiln-sans.css'`. `fonts.css` loads all four.
 
